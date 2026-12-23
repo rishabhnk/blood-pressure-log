@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blood pressure log</title>
+<meta name="claude:search" content="A phone-sized blood pressure diary in English and Spanish. Take a photo of a home monitor, copy in the numbers and save. Shows trends, reminder times, and a doctor summary with a QR code and PDF. Large type on white with a sky blue band. Also called a BP tracker or home blood pressure log.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8fd0ee">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="BP log">
+<style>
+@font-face{font-family:"Public Sans";src:url(public-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1820);--ink:light-dark(#10223a,#eef5f9);--soft:light-dark(#4a5a6d,#b4c4cf);--band:light-dark(#8fd0ee,#15465f);--line:light-dark(#cdd7de,#33474f);--fill:light-dark(#eef6fa,#17272f);--btn:light-dark(#10223a,#eef5f9);--btnink:light-dark(#fff,#10223a);--hot:light-dark(#b93a08,#ffa27a);--sys:light-dark(#0b5a96,#7cc8f5);--dia:light-dark(#7a3f98,#d9a8f0);--stop:#a31515}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.45 "Public Sans",Verdana,sans-serif;overflow-x:clip}
+#app{max-width:560px;margin:auto;min-height:100%;display:flex;flex-direction:column}
+main{flex:1;outline:0}
+section,.band{padding:20px}
+.band{background:var(--band)}
+h1{font-size:34px;line-height:1.08;margin:0 0 8px;outline:0}
+h2{font-size:23px;line-height:1.2;margin:0 0 10px}
+p{margin:0 0 12px}
+.soft{color:var(--soft);font-size:17px}
+.band .soft{color:var(--ink)}
+button,.file{font:inherit;color:inherit;cursor:pointer}
+.b{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;padding:12px 18px;margin:0 0 12px;border:2px solid var(--btn);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:700;text-align:center}
+.b.main{background:var(--btn);color:var(--btnink);min-height:76px;font-size:22px}
+.b svg{width:32px;height:32px;flex:none}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+:focus-visible,.file:focus-within{outline:4px solid var(--hot);outline-offset:3px}
+.link{background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;font-size:17px}
+.mon{display:block;width:72%;max-width:290px;height:auto;margin:4px auto 0}
+nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:2px solid var(--line)}
+nav button{background:none;border:0;border-top:5px solid transparent;padding:8px 2px 10px;min-height:66px;font-size:15px;line-height:1.2}
+nav svg{display:block;width:26px;height:26px;margin:0 auto 3px}
+nav [aria-current]{border-top-color:var(--ink);font-weight:700}
+ul{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.log b{font-size:24px;white-space:nowrap}
+.log small{font-size:15px;color:var(--soft);display:block}
+.log .hi{color:var(--hot);font-weight:700}
+.log button{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:none;font-size:16px}
+.num{border-top:1px solid var(--line);padding:12px 0}
+.num label{font-weight:700;display:block}
+.num small{font-weight:400;color:var(--soft);font-size:16px}
+.num div{display:grid;grid-template-columns:64px 1fr 64px;gap:10px;margin-top:6px}
+.num button{border:2px solid var(--line);border-radius:12px;background:var(--fill);font-size:32px;line-height:1;min-height:64px}
+input[type=number]{font:700 40px/1 "Public Sans",Verdana,sans-serif;text-align:center;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;height:64px;appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+input[type=time],input[type=datetime-local]{font:inherit;padding:10px;min-height:54px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.photo{display:block;width:100%;max-height:260px;object-fit:contain;background:var(--fill);border-radius:12px;margin-bottom:14px}
+.err{color:var(--hot);font-weight:700}
+.stop{background:var(--stop);color:#fff}
+.stop .b{border-color:#fff;background:#fff;color:#7d0f0f}
+.stop ol{padding-left:26px;margin:0 0 16px}.stop li{margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 6px}
+.stats dt{font-size:16px;color:var(--soft)}.band .stats dt{color:var(--ink)}
+.stats dd{margin:0;font-weight:700;font-size:28px;line-height:1.15}
+.stats .big{grid-column:1/-1}.stats .big dd{font-size:56px;line-height:1}
+.seg{display:flex;gap:8px;margin:0 0 16px}
+.seg button{flex:1;min-height:50px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:17px}
+.seg [aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn);font-weight:700}
+.qr{background:#fff;border-radius:12px;padding:14px;max-width:400px;margin:0 auto 14px}.qr svg{display:block;width:100%;height:auto}
+.chart{width:100%;display:block}
+.test{background:var(--fill);font-size:16px}.test p{margin:0 0 6px}
+#toast{position:fixed;left:12px;right:12px;bottom:84px;max-width:520px;margin:auto;background:var(--btn);color:var(--btnink);border-radius:14px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#toast[hidden]{display:none}#toast button{background:none;border:0;text-decoration:underline;font-weight:700;min-height:44px}
+#push{position:fixed;top:10px;left:10px;right:10px;max-width:520px;margin:auto;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:18px;padding:14px 18px;text-align:left;z-index:5;box-shadow:0 10px 30px #0005}
+#push[hidden]{display:none}#push span{display:block;font-size:17px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;background:var(--fill);padding:14px;border-radius:12px;margin:0 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two label{font-weight:700}
+.wait{animation:p 1.4s infinite alternate}@keyframes p{to{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.wait{animation:none}}
+</style>
+</head>
+<body>
+<button id="push" hidden></button>
+<div id="app"><main id="main" tabindex="-1"><section><h1>Blood pressure log</h1></section></main><nav id="nav"></nav></div>
+<div id="toast" role="status" hidden></div>
+<script src="qrcode.min.js"></script>
+<script src="jspdf.umd.min.js" defer></script>
+<script>
+{
+/* ---------- Words. The two "danger" blocks need clinic approval before real use. ---------- */
+const W={
+en:{home:'Home',trends:'Trends',doctor:'My doctor',settings:'Settings',
+ dueAM:'Time for your morning reading',duePM:'Time for your evening reading',next:'Next reading',today:'today',tomorrow:'tomorrow',at:'at',
+ done:'You are all set for now',last:'Last reading',none:'No readings yet',
+ photo:'Take a photo of my reading',pick:'Choose a photo I already took',type:'Type the numbers instead',recent:'Recent readings',all:'See all readings',
+ reading:'Reading your photo…',readingSub:'This can take up to a minute.',cancel:'Cancel',
+ check:'Are these numbers right?',checkSub:'Compare them with your monitor. Fix anything that is wrong.',
+ enter:'Enter your numbers',edit:'Change this reading',
+ sys:'Top number',sysS:'SYS',dia:'Bottom number',diaS:'DIA',pul:'Pulse',pulS:'optional',when:'Date and time',
+ save:'Yes, save this reading',saveE:'Save',less:'Lower',more:'Higher',
+ noRead:'I could not read that photo. Try again with less glare, or type the numbers below.',
+ partRead:'I could not read every number. Please fill in the empty boxes.',
+ noAI:'Type the numbers you see in your photo.',
+ busy:'Photo reading is busy or has reached its limit. Please type the numbers below.',
+ bad:'Please check the numbers. The top number must be 60 to 280, the bottom number 30 to 180, and the top must be larger.',badP:'Please check the pulse. It should be 30 to 220, or leave it empty.',badT:'Please check the date and time. It cannot be in the future.',
+ saved:'Saved',second:'Rest for one minute, then take a second reading. Two readings are more accurate than one.',secondBtn:'Take my second reading',finish:'I am done for now',ready:'You can take it now.',secs:'seconds left',
+ dT:'This reading is very high',
+ d1:'Call 911 now if you have chest pain, trouble breathing, weakness, or changes in your vision or speech.',
+ d2:'If you have none of these, sit quietly and rest for a few minutes. Then check your blood pressure again.',
+ d3:'If it is still this high, call your doctor’s office today.',
+ dN:'No one is watching these readings. This app does not contact your doctor or 911.',dB:'Check my blood pressure again',dH:'I understand, go home',
+ avg:'Average',days:'days',am:'Morning',pm:'Afternoon and evening',goal:'goal',above:'Above goal',list:'All readings',change:'Edit',del:'Delete this reading',deleted:'Reading deleted',undo:'Undo',
+ down:n=>`Your top number is ${n} points lower than the week before.`,up:n=>`Your top number is ${n} points higher than the week before.`,same:'About the same as the week before.',
+ docT:'Show this to your doctor',docS:'Your doctor can scan this code. It works without a phone number or your name.',pdf:'Save as a PDF',copy:'Copy as text',copied:'Copied',see:'What the code says',pdfNo:'The PDF could not be saved here. You can copy the text instead.',qrCut:'Only the most recent days fit in the code. The PDF has everything.',noData:'No readings in these days.',
+ lang:'Language',rem:'Reminder times',remS:'This test version cannot send real reminders to your phone. The finished app will.',prev:'Show me what a reminder looks like',pushB:'Tap here to take a photo of your reading.',
+ goalT:'Blood pressure goal',goalS:'Ask your doctor what your goal should be.',priv:'Your privacy',privS:'Your readings stay on this phone. They are not sent to anyone unless you share them. Photos are not saved by this app. If you delete the app or clear your browser data, your readings are erased.',
+ test:'Test version. The readings marked “sample” are made up.',clear:'Remove sample readings',cleared:'Sample readings removed',sample:'sample',tryT:'No monitor nearby?',tryN:'Test with a made-up monitor',tryH:'Test a very high reading'},
+es:{home:'Inicio',trends:'Tendencia',doctor:'Mi doctor',settings:'Ajustes',
+ dueAM:'Es hora de su medición de la mañana',duePM:'Es hora de su medición de la noche',next:'Próxima medición',today:'hoy',tomorrow:'mañana',at:'a las',
+ done:'Todo listo por ahora',last:'Última medición',none:'Todavía no hay mediciones',
+ photo:'Tomar una foto de mi medición',pick:'Elegir una foto que ya tomé',type:'Escribir los números',recent:'Mediciones recientes',all:'Ver todas las mediciones',
+ reading:'Leyendo su foto…',readingSub:'Puede tardar hasta un minuto.',cancel:'Cancelar',
+ check:'¿Son correctos estos números?',checkSub:'Compárelos con su monitor. Corrija lo que esté mal.',
+ enter:'Escriba sus números',edit:'Cambiar esta medición',
+ sys:'Número de arriba',sysS:'SYS',dia:'Número de abajo',diaS:'DIA',pul:'Pulso',pulS:'opcional',when:'Fecha y hora',
+ save:'Sí, guardar esta medición',saveE:'Guardar',less:'Bajar',more:'Subir',
+ noRead:'No pude leer esa foto. Intente otra vez con menos reflejo o escriba los números abajo.',
+ partRead:'No pude leer todos los números. Por favor llene los espacios vacíos.',
+ noAI:'Escriba los números que ve en su foto.',
+ busy:'La lectura de fotos está ocupada o llegó a su límite. Por favor escriba los números abajo.',
+ bad:'Revise los números. El de arriba debe ser de 60 a 280, el de abajo de 30 a 180, y el de arriba debe ser mayor.',badP:'Revise el pulso. Debe ser de 30 a 220, o déjelo vacío.',badT:'Revise la fecha y la hora. No puede ser en el futuro.',
+ saved:'Guardado',second:'Descanse un minuto y mida otra vez. Dos mediciones son más exactas que una.',secondBtn:'Tomar mi segunda medición',finish:'Terminé por ahora',ready:'Ya puede medirse.',secs:'segundos',
+ dT:'Esta medición es muy alta',
+ d1:'Llame al 911 ahora si tiene dolor de pecho, dificultad para respirar, debilidad, o cambios en la vista o el habla.',
+ d2:'Si no tiene nada de esto, siéntese tranquilo y descanse unos minutos. Después mida su presión otra vez.',
+ d3:'Si sigue así de alta, llame hoy al consultorio de su doctor.',
+ dN:'Nadie está vigilando estas mediciones. Esta aplicación no avisa a su doctor ni al 911.',dB:'Medir mi presión otra vez',dH:'Entiendo, ir al inicio',
+ avg:'Promedio',days:'días',am:'Mañana',pm:'Tarde y noche',goal:'meta',above:'Sobre la meta',list:'Todas las mediciones',change:'Editar',del:'Borrar esta medición',deleted:'Medición borrada',undo:'Deshacer',
+ down:n=>`Su número de arriba bajó ${n} puntos comparado con la semana anterior.`,up:n=>`Su número de arriba subió ${n} puntos comparado con la semana anterior.`,same:'Casi igual que la semana anterior.',
+ docT:'Muestre esto a su doctor',docS:'Su doctor puede escanear este código. Funciona sin número de teléfono y sin su nombre.',pdf:'Guardar como PDF',copy:'Copiar como texto',copied:'Copiado',see:'Lo que dice el código (en inglés)',pdfNo:'No se pudo guardar el PDF aquí. Puede copiar el texto.',qrCut:'En el código solo caben los días más recientes. El PDF tiene todo.',noData:'No hay mediciones en estos días.',
+ lang:'Idioma',rem:'Horas de recordatorio',remS:'Esta versión de prueba no puede enviar recordatorios reales a su teléfono. La aplicación final sí lo hará.',prev:'Mostrar cómo se ve un recordatorio',pushB:'Toque aquí para tomar una foto de su medición.',
+ goalT:'Meta de presión arterial',goalS:'Pregunte a su doctor cuál debe ser su meta.',priv:'Su privacidad',privS:'Sus mediciones se quedan en este teléfono. No se envían a nadie a menos que usted las comparta. Esta aplicación no guarda las fotos. Si borra la aplicación o los datos del navegador, sus mediciones se borran.',
+ test:'Versión de prueba. Las mediciones marcadas “ejemplo” son inventadas.',clear:'Quitar mediciones de ejemplo',cleared:'Ejemplos quitados',sample:'ejemplo',tryT:'¿No tiene un monitor cerca?',tryN:'Probar con un monitor inventado',tryH:'Probar una medición muy alta'}};
+
+const HIGH_S=180,HIGH_D=120,DAY=864e5,KEY='bplog1',$=i=>document.getElementById(i);
+const pad=n=>String(n).padStart(2,'0');
+const dayStart=t=>new Date(t).setHours(0,0,0,0);
+const addDays=(t,n)=>{const d=new Date(t);d.setDate(d.getDate()+n);return +d};
+const isAM=r=>new Date(r.t).getHours()<12;
+const isDanger=r=>r.s>=HIGH_S||r.d>=HIGH_D;
+
+/* ---------- Data, kept in this browser only ---------- */
+function seed(){
+ const am=[[152,94],[149,92],[151,93],[146,90],[148,91],[145,90],[147,89],[143,88],[144,90],[141,87],[142,88],[139,86],[140,87],[138,85]];
+ const pm=[[143,88],[141,87],0,[139,85],[140,86],[137,84],[138,85],[136,83],0,[134,82],[135,83],[131,80],[129,78],[128,78]],out=[];
+ for(let i=0;i<14;i++)[am[i],pm[i]].forEach((v,k)=>{if(!v)return;const d=new Date(addDays(dayStart(Date.now()),i-14));d.setHours(k?19:7,(i*17+k*11)%50+5);
+  out.push({id:`x${i}${k}`,t:+d,s:v[0],d:v[1],p:68+(i*5+k*3)%11,x:1})});
+ return out}
+let D={r:seed(),lang:(navigator.language||'').startsWith('es')?'es':'en',am:'07:30',pm:'19:30',gs:130,gd:80};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.r))D={...D,...o}}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const T=k=>W[D.lang][k];
+const sorted=()=>[...D.r].sort((a,b)=>b.t-a.t);
+const over=r=>r.s>=D.gs||r.d>=D.gd;
+
+let view='home',draft=null,range=14,note='',photo='',ctl=null,timer=0,left=0,lastSaved=null;
+
+/* ---------- Dates ---------- */
+const loc=()=>D.lang==='es'?'es-US':'en-US';
+const fT=t=>new Date(t).toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit'});
+const fD=t=>{const n=dayStart(Date.now()),d=dayStart(t);return d===n?T('today')[0].toUpperCase()+T('today').slice(1):new Date(t).toLocaleDateString(loc(),{weekday:'short',month:'short',day:'numeric'})};
+const local=t=>{const d=new Date(t);return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const atTime=(h,add=0)=>{const d=new Date(addDays(dayStart(Date.now()),add)),[a,b]=h.split(':');d.setHours(+a,+b);return+d};
+
+/* ---------- Picture of a monitor with seven-segment digits ---------- */
+const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg'};
+const BAR={a:[2,0,8,2.2],b:[9.8,1.6,2.2,7.6],c:[9.8,10.8,2.2,7.6],d:[2,17.8,8,2.2],e:[0,10.8,2.2,7.6],f:[0,1.6,2.2,7.6],g:[2,8.9,8,2.2]};
+const digits=(n,x,y,k)=>{const s=n?String(n):'';return[...s].map((c,i)=>`<g transform="translate(${x-(s.length-i)*15*k} ${y}) scale(${k})">${[...SEG[c]].map(b=>{const[a,q,w,h]=BAR[b];return`<rect x="${a}" y="${q}" width="${w}" height="${h}" rx=".8"/>`}).join('')}</g>`).join('')};
+const monitor=(s,d,p,bg='')=>`<svg class="mon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 270" width="990" height="810" role="img" aria-label="${s||'--'}/${d||'--'}">${bg}
+<rect x="14" y="16" width="302" height="246" rx="30" fill="#10223a" opacity=".22"/><rect x="14" y="8" width="302" height="246" rx="30" fill="#fbfcfc"/><rect x="14" y="8" width="302" height="246" rx="30" fill="none" stroke="#c5ced3" stroke-width="2"/>
+<rect x="34" y="28" width="196" height="206" rx="12" fill="#71806f"/><rect x="38" y="32" width="188" height="198" rx="9" fill="#c6d2bd"/>
+<g fill="#1a2420">${digits(s,216,44,3.1)}${digits(d,216,118,3.1)}${digits(p,216,192,1.55)}</g>
+<g fill="#1a2420" font-family="Verdana,sans-serif" font-size="12" font-weight="700"><text x="46" y="58">SYS</text><text x="46" y="132">DIA</text><text x="46" y="205">PULSE</text><text x="46" y="220">/min</text></g><g fill="#1a2420" font-family="Verdana,sans-serif" font-size="9"><text x="46" y="71">mmHg</text><text x="46" y="145">mmHg</text></g>
+<circle cx="273" cy="178" r="29" fill="#0b5a96"/><path d="M273 164v13m-9-7a13 13 0 1 0 18 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="251" y="60" width="44" height="26" rx="13" fill="#dfe5e8"/><rect x="251" y="100" width="44" height="26" rx="13" fill="#dfe5e8"/></svg>`;
+async function fakePhoto(high){
+ const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),s=high?R(184,205):R(118,158),d=high?R(104,124):R(72,96);
+ const svg=monitor(s,d,R(58,92),'<rect width="330" height="270" fill="#a98d6d"/>'),im=new Image;
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();
+ const c=document.createElement('canvas');c.width=1040;c.height=860;const g=c.getContext('2d');g.fillStyle='#a98d6d';g.fillRect(0,0,1040,860);g.translate(520,430);g.rotate(R(-5,5)/100);g.drawImage(im,-495,-405,990,810);
+ return new Promise(r=>c.toBlob(r,'image/jpeg',.88))}
+
+/* ---------- Photo reading ---------- */
+const samplerP=window.claude?.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null);
+const ASK=`The image should be a photo of a home blood pressure monitor display. Read the numbers exactly as shown.
+Reply with only one JSON object: {"systolic": number|null, "diastolic": number|null, "pulse": number|null}
+Rules: systolic (SYS) is usually the top number, diastolic (DIA) below it, pulse (PUL, PULSE, /min or a heart symbol) usually the smallest. Ignore the clock, the date, memory numbers and averages. Seven-segment digits are easy to confuse (1 and 7, 0 and 8, 5 and 6, 3 and 9), so look at each segment. Never guess: use null for any number that is hidden by glare, cut off, blurry or uncertain. If this is not a blood pressure monitor, use null for all three.`;
+async function shrink(f){try{const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.9))||f}catch(e){return f}}
+const clean=(v,a,b)=>typeof v==='number'&&Number.isInteger(v)&&v>=a&&v<=b?v:'';
+async function readPhoto(file){
+ const me=ctl=new AbortController(),t=Date.now();
+ dropPhoto();const blob=await shrink(file);photo=URL.createObjectURL(blob);draft={t,s:'',d:'',p:''};if(!window.claude){note='noAI';return go('check')}go('wait');
+ let msg='';
+ try{
+  const sample=await Promise.race([samplerP,new Promise(r=>setTimeout(r,20000,null))]);
+  if(me.signal.aborted)return;
+  if(!sample)msg='noAI';
+  else{const o=await sample.json(ASK,{images:blob,signal:me.signal,cache:false})||{};
+   draft.s=clean(o.systolic,60,280);draft.d=clean(o.diastolic,30,180);draft.p=clean(o.pulse,30,220);
+   if(draft.s&&draft.d&&draft.s<=draft.d)draft.s=draft.d='';
+   if(!draft.s&&!draft.d)msg='noRead';else if(!draft.s||!draft.d)msg='partRead'}
+ }catch(e){const c=e&&e.code;if(c==='cancelled'||me.signal.aborted)return;
+  msg=c==='rate_limited'?'busy':['invalid_json','image_rejected','refused','empty_completion'].includes(c)?'noRead':'noAI'}
+ if(me.signal.aborted)return;
+ note=msg;go('check')}
+function dropPhoto(){if(photo)URL.revokeObjectURL(photo);photo=''}
+
+/* ---------- Summary for the doctor (always in English) ---------- */
+const mean=(a,k)=>a.length?Math.round(a.reduce((x,r)=>x+r[k],0)/a.length):0;
+const bp=a=>a.length?`${mean(a,'s')}/${mean(a,'d')}`:'--';
+function sum(n){
+ const end=addDays(dayStart(Date.now()),1),from=addDays(end,-n),a=D.r.filter(r=>r.t>=from&&r.t<end).sort((x,y)=>x.t-y.t);
+ const start=a.length?dayStart(a[0].t):from,am=a.filter(isAM),pm=a.filter(r=>!isAM(r)),pu=a.filter(r=>r.p);
+ return{n,a,am,pm,from,start,end,avg:bp(a),days:new Set(a.map(r=>dayStart(r.t))).size,span:Math.round((dayStart(Date.now())-start)/DAY)+1,
+  over:a.filter(over).length,danger:a.filter(isDanger).length,pulse:pu.length?mean(pu,'p'):'--',x:a.some(r=>r.x),
+  rs:a.length?`${Math.min(...a.map(r=>r.s))}-${Math.max(...a.map(r=>r.s))}`:'--',rd:a.length?`${Math.min(...a.map(r=>r.d))}-${Math.max(...a.map(r=>r.d))}`:'--'}}
+const md=t=>{const d=new Date(t);return`${pad(d.getMonth()+1)}/${pad(d.getDate())}`};
+const pct=z=>z.a.length?Math.round(100*z.over/z.a.length):0;
+function text(z,cap=1e9){
+ const head=[(z.x?'SAMPLE DATA - ':'')+`HOME BLOOD PRESSURE ${md(z.start)}-${md(Date.now())}/${new Date().getFullYear()}`,
+  `Average ${z.avg} (${z.a.length} readings, ${z.days} of ${z.span} days)`,`AM average ${bp(z.am)} (n=${z.am.length}); PM average ${bp(z.pm)} (n=${z.pm.length})`,
+  `Range: SBP ${z.rs}, DBP ${z.rd}. Average pulse ${z.pulse}`,`At or above ${D.gs}/${D.gd}: ${z.over} of ${z.a.length} (${pct(z)}%)`,`At or above ${HIGH_S}/${HIGH_D}: ${z.danger}`];
+ const by=new Map;z.a.forEach(r=>{const k=dayStart(r.t);by.has(k)||by.set(k,[[],[]]);by.get(k)[isAM(r)?0:1].push(`${r.s}/${r.d}`)});
+ let rows=[...by].map(([k,[a,p]])=>md(k)+(a.length?' AM '+a.join(', '):'')+(p.length?' PM '+p.join(', '):'')),cut=false;
+ while(rows.length>1&&[...head,...rows].join('\n').length>cap){rows.shift();cut=true}
+ return{s:[...head,...(cut?['Most recent days only:']:[]),...rows,'Recorded at home and confirmed by the patient.'].join('\n'),cut}}
+function qr(s){const q=qrcode(0,'L');q.addData(s,'Byte');q.make();return q.createSvgTag({cellSize:4,margin:16,scalable:true})}
+
+/* ---------- Chart ---------- */
+function geo(z,w,h,l,r,t,b){
+ const v=z.a.flatMap(q=>[q.s,q.d]),lo=Math.floor((Math.min(D.gd,...v)-6)/20)*20,hi=Math.ceil((Math.max(D.gs,...v)+6)/20)*20;
+ const a=z.start,e=Math.max(+z.end,a+2*DAY);return{lo,hi,x:q=>l+(q-a)/(e-a)*(w-l-r),y:q=>t+(hi-q)/(hi-lo)*(h-t-b)}}
+function chart(z,w){
+ const h=250,g=geo(z,w,h,38,68,22,28),L=k=>z.a.map((r,i)=>(i?'L':'M')+g.x(r.t).toFixed(1)+' '+g.y(r[k]).toFixed(1)).join('');
+ let s='';for(let v=g.lo;v<=g.hi;v+=20)s+=`<path d="M38 ${g.y(v)}H${w-66}" stroke="var(--line)"/><text x="32" y="${g.y(v)+5}" text-anchor="end">${v}</text>`;
+ const step=Math.max(1,Math.ceil(z.span/5));for(let i=0;i<z.span;i+=step){const t=addDays(z.start,i);s+=`<text x="${g.x(t)+2}" y="${h-6}">${new Date(t).toLocaleDateString(loc(),{month:'numeric',day:'numeric'})}</text>`}
+ for(const v of[D.gs,D.gd])s+=`<path d="M38 ${g.y(v)}H${w-66}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${w-62}" y="${g.y(v)+5}">${T('goal')} ${v}</text>`;
+ for(const[k,c]of[['s','--sys'],['d','--dia']]){s+=`<path d="${L(k)}" fill="none" stroke="var(${c})" stroke-width="3" stroke-linejoin="round"/>`+z.a.map(r=>`<circle cx="${g.x(r.t)}" cy="${g.y(r[k])}" r="4" fill="var(${c})"/>`).join('');
+  const f=z.a[0];s+=`<text x="${g.x(f.t)}" y="${g.y(Math.max(...z.a.slice(0,3).map(r=>r[k])))-10}" style="fill:var(${c});font-weight:700">${T(k==='s'?'sys':'dia')}</text>`}
+ return`<svg class="chart" viewBox="0 0 ${w} ${h}" font-size="14" fill="var(--ink)" role="img" aria-label="${T('trends')}: ${T('avg')} ${z.avg}">${s}</svg>`}
+
+/* ---------- PDF ---------- */
+async function savePDF(){
+ const J=window.jspdf?.jsPDF;if(!J)return toast(T('pdfNo'));
+ const z=sum(range),o=new J({unit:'pt',format:'letter'}),M=48,WD=612;let y=56;
+ const t=(s,x,yy,sz=10,b=0,al)=>{o.setFont('helvetica',b?'bold':'normal');o.setFontSize(sz);o.text(String(s),x,yy,al?{align:al}:undefined)};
+ o.setTextColor(16,34,58);t('Home blood pressure summary',M,y,20,1);
+ t(`${md(z.start)} to ${md(Date.now())}/${new Date().getFullYear()}`+(z.x?'   |   INCLUDES SAMPLE DATA':''),M,y+=18,11);
+ t('Patient name is not collected by this app. Verify identity before filing.',M,y+=15,9);
+ y+=44;t(z.avg,M,y,38,1);t(`Average of ${z.a.length} readings`,M,y+16,10);
+ [['AM average',bp(z.am)],['PM average',bp(z.pm)],[`At or above ${D.gs}/${D.gd}`,`${pct(z)}%`],['Average pulse',z.pulse]].forEach(([k,v],i)=>{t(v,220+i*92,y-6,17,1);t(k,220+i*92,y+16,9)});
+ t(`Range: SBP ${z.rs}, DBP ${z.rd}     Days with a reading: ${z.days} of ${z.span}     At or above ${HIGH_S}/${HIGH_D}: ${z.danger}`,M,y+=42,10);
+ y+=14;const H=190,g=geo(z,WD-2*M,H,28,60,12,20),X=v=>M+g.x(v),Y=v=>y+g.y(v);
+ o.setLineWidth(.4);for(let v=g.lo;v<=g.hi;v+=20){o.setDrawColor(205,215,222);o.line(M+28,Y(v),WD-M-60,Y(v));t(v,M+22,Y(v)+3,8,0,'right')}
+ o.setDrawColor(16,34,58);o.setLineDashPattern([4,3],0);for(const v of[D.gs,D.gd]){o.line(M+28,Y(v),WD-M-60,Y(v));t(`Goal ${v}`,WD-M-56,Y(v)+3,8)}o.setLineDashPattern([],0);
+ for(const[k,c]of[['s',[11,90,150]],['d',[122,63,152]]]){o.setDrawColor(...c);o.setFillColor(...c);o.setLineWidth(1.4);z.a.forEach((r,i)=>{const p=z.a[i-1];if(p)o.line(X(p.t),Y(p[k]),X(r.t),Y(r[k]));o.circle(X(r.t),Y(r[k]),1.8,'F')})}
+ const step=Math.max(1,Math.ceil(z.span/7));for(let i=0;i<z.span;i+=step)t(md(addDays(z.start,i)),X(addDays(z.start,i)),y+H-4,8);
+ y+=H+20;const top0=y;let col=0;const head=()=>{const x=M+col*176;t('Date and time',x,y,9,1);t('BP',x+92,y,9,1);t('Pulse',x+134,y,9,1);y+=13};head();
+ for(const r of[...z.a].reverse()){if(y>735){col++;y=o.getNumberOfPages()>1?56:top0;if(col>2){o.addPage();col=0;y=56}head()}
+  const x=M+col*176;t(`${md(r.t)} ${new Date(r.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/\s/g,' ')}`,x,y,9);t(`${r.s}/${r.d}`+(over(r)?' *':''),x+92,y,9,over(r));t(r.p||'-',x+134,y,9);y+=13}
+ t(`* At or above goal of ${D.gs}/${D.gd}. Recorded at home and confirmed by the patient. Not monitored in real time.`,M,764,8);
+ const name=`blood-pressure-${local(Date.now()).slice(0,10)}.pdf`;
+ try{if(!window.claude){const f=new File([o.output('blob')],name,{type:'application/pdf'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}}
+  return o.save(name)}const d=await window.claude.use('downloads');if(!d)throw 0;await d.save({filename:name,data:o.output('blob')})}catch(e){if(!/declin|cancel|denied/i.test(e?.code||''))toast(T('pdfNo'))}}
+
+/* ---------- Screens ---------- */
+const I={home:'<path d="M4 12 13 4l9 8v10h-6v-6h-6v6H4z"/>',trends:'<path d="M3 21h20M4 16l6-6 4 4 8-9"/>',doctor:'<path d="M3 3h7v7H3zM16 3h7v7h-7zM3 16h7v7H3zM15 15h3v3h-3zM20 20h3v3h-3z"/>',settings:'<path d="M3 7h12M20 7h3M3 19h3M11 19h12"/><circle cx="17" cy="7" r="3"/><circle cx="8" cy="19" r="3"/>',cam:'<path d="M3 8h5l2-3h6l2 3h5v13H3z"/><circle cx="13" cy="14" r="4"/>'};
+const ic=k=>`<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${I[k]}</svg>`;
+const file=(id,cls,label,cap)=>`<label class="b file ${cls}">${cap?ic('cam'):''}<span>${label}</span><input id="${id}" type="file" accept="image/jpeg,image/png,image/webp" ${cap?'capture="environment"':''} data-file></label>`;
+const row=r=>`<li><span>${fD(r.t)}<small>${fT(r.t)}${r.x?' · '+T('sample'):''}${over(r)?` · <span class="hi">${T('above')}</span>`:''}</small></span><b>${r.s}/${r.d}</b><button data-a="edit" data-v="${r.id}" aria-label="${T('change')} ${r.s}/${r.d}, ${fD(r.t)} ${fT(r.t)}">${T('change')}</button></li>`;
+const segs=(name,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-a="${name}" data-v="${v}" aria-pressed="${v==cur}">${l}</button>`).join('')}</div>`;
+function due(){
+ const now=Date.now(),t0=dayStart(now),td=D.r.filter(r=>r.t>=t0),noon=t0+DAY/2,a=atTime(D.am),p=atTime(D.pm),am=td.some(isAM),pm=td.some(r=>!isAM(r));
+ if(now<noon&&!am)return now>=a?{h:T('dueAM')}:{h:T('done'),n:[a,'today']};
+ if(!pm)return now>=p?{h:T('duePM')}:{h:T('done'),n:[p,'today']};
+ return{h:T('done'),n:[atTime(D.am,1),'tomorrow']}}
+const V={
+home(){const l=sorted(),r=l[0],q=due();return`<div class="band"><h1 tabindex="-1">${q.h}</h1>${q.n?`<p>${T('next')}: ${T(q.n[1])} ${T('at')} ${fT(q.n[0])}</p>`:''}
+ ${monitor(r?.s,r?.d,r?.p)}<p style="text-align:center;margin:10px 0 0">${r?`${T('last')}: ${fD(r.t)}, ${fT(r.t)}`:T('none')}</p></div>
+ <section>${file('cam','main',T('photo'),1)}${file('lib','',T('pick'))}<button class="b" data-a="type">${T('type')}</button></section>
+ ${l.length?`<section style="padding-top:0"><h2>${T('recent')}</h2><ul class="log">${l.slice(0,3).map(row).join('')}</ul><button class="link" data-a="go" data-v="trends">${T('all')}</button></section>`:''}
+ <section class="test"><p>${T('test')}</p><p><b>${T('tryT')}</b></p><button class="link" data-a="fake">${T('tryN')}</button><br><button class="link" data-a="fakeH">${T('tryH')}</button>${D.r.some(r=>r.x)?`<br><button class="link" data-a="clear">${T('clear')}</button>`:''}</section>`},
+wait(){return`<section><h1 tabindex="-1" class="wait">${T('reading')}</h1><p>${T('readingSub')}</p><img class="photo" src="${photo}" alt=""><button class="b" data-a="typeKeep">${T('type')}</button><button class="b" data-a="cancel">${T('cancel')}</button></section>`},
+check(){const e=draft.id,man=draft.man,f=(k,l,s)=>`<div class="num"><label for="f${k}">${T(l)} <small>${T(s)}</small></label><div><button data-a="step" data-v="${k}-" aria-label="${T(l)}: ${T('less')}">−</button><input id="f${k}" data-k="${k}" type="number" inputmode="numeric" value="${draft[k]}"><button data-a="step" data-v="${k}+" aria-label="${T(l)}: ${T('more')}">+</button></div></div>`;
+ return`<section><h1 tabindex="-1">${T(e?'edit':man||note==='noAI'||note==='noRead'||note==='busy'?'enter':'check')}</h1>${note==='noAI'?`<p>${T(note)}</p>`:note?`<p class="err" role="alert">${T(note)}</p>`:e||man?'':`<p>${T('checkSub')}</p>`}
+ ${photo?`<img class="photo" src="${photo}" alt="">`:''}${f('s','sys','sysS')}${f('d','dia','diaS')}${f('p','pul','pulS')}
+ <div class="num"><label for="ft">${T('when')}</label><input id="ft" data-k="t" type="datetime-local" value="${local(draft.t)}" style="margin-top:6px"></div>
+ <p class="err" id="err" role="alert"></p><button class="b main" data-a="save">${T(e||man?'saveE':'save')}</button><button class="b" data-a="cancel">${T('cancel')}</button>${e?`<button class="link" data-a="del">${T('del')}</button>`:''}</section>`},
+danger(){return`<section class="stop" style="min-height:100%"><p style="font-size:52px;font-weight:700;line-height:1;margin:6px 0 10px">${lastSaved.s}/${lastSaved.d}</p><h1 tabindex="-1">${T('dT')}</h1><ol><li><b>${T('d1')}</b></li><li>${T('d2')}</li><li>${T('d3')}</li></ol><p>${T('dN')}</p>${file('cam','',T('dB'),1)}<button class="b" data-a="type">${T('type')}</button><button class="b" data-a="go" data-v="home">${T('dH')}</button></section>`},
+saved(){return`<div class="band"><h1 tabindex="-1">${T('saved')}: ${lastSaved.s}/${lastSaved.d}</h1>${monitor(lastSaved.s,lastSaved.d,lastSaved.p)}</div><section><p>${T('second')}</p><p id="count" style="font-size:30px;font-weight:700"></p>${file('cam','main',T('secondBtn'),1)}<button class="b" data-a="type">${T('type')}</button><button class="b" data-a="go" data-v="home">${T('finish')}</button></section>`},
+trends(){const z=sum(range);let tr='';const e=addDays(dayStart(Date.now()),1),m=addDays(e,-7),s=addDays(e,-14),a=D.r.filter(r=>r.t>=m&&r.t<e),b=D.r.filter(r=>r.t>=s&&r.t<m);
+ if(a.length>2&&b.length>2){const n=mean(a,'s')-mean(b,'s');tr=n<=-3?T('down')(-n):n>=3?T('up')(n):T('same')}
+ return`<div class="band"><h1 tabindex="-1">${T('trends')}</h1>${segs('range',range,[7,14,30].map(n=>[n,`${n} ${T('days')}`]))}${z.a.length?`<dl class="stats"><div class="big"><dt>${T('avg')}</dt><dd>${z.avg}</dd></div><div><dt>${T('am')}</dt><dd>${bp(z.am)}</dd></div><div><dt>${T('pm')}</dt><dd>${bp(z.pm)}</dd></div></dl>`:''}${tr?`<p style="margin:0">${tr}</p>`:''}</div>
+ <section>${z.a.length?`<div id="chart"></div>`:`<p>${T('noData')}</p>`}</section><section style="padding-top:0"><h2>${T('list')}</h2><ul class="log">${sorted().slice(0,300).map(row).join('')||T('none')}</ul></section>`},
+doctor(){const z=sum(range),x=z.a.length?text(z,1300):null;let c='';if(x)try{c=qr(x.s)}catch(e){}
+ return`<div class="band"><h1 tabindex="-1">${T('docT')}</h1><p>${T('docS')}</p>${segs('range',range,[7,14,30].map(n=>[n,`${n} ${T('days')}`]))}${c?`<div class="qr">${c}</div>`:`<p>${T('noData')}</p>`}${x?.cut?`<p>${T('qrCut')}</p>`:''}</div>
+ ${x?`<section><button class="b main" data-a="pdf">${T('pdf')}</button><button class="b" data-a="copy">${T('copy')}</button><h2 style="margin-top:20px">${T('see')}</h2><pre lang="en">${x.s}</pre></section>`:''}`},
+settings(){return`<section><h1 tabindex="-1">${T('settings')}</h1><h2>${T('lang')}</h2>${segs('lang',D.lang,[['en','English'],['es','Español']])}
+ <h2>${T('rem')}</h2><div class="two"><label for="am">${T('am')}<input id="am" type="time" max="11:59" value="${D.am}" data-set="am"></label><label for="pm">${T('pm')}<input id="pm" type="time" min="12:00" value="${D.pm}" data-set="pm"></label></div><p class="soft" style="margin-top:10px">${T('remS')}</p><button class="b" data-a="push">${T('prev')}</button>
+ <h2 style="margin-top:26px">${T('goalT')}</h2><div class="two"><label for="gs">${T('sys')}<input id="gs" type="number" inputmode="numeric" value="${D.gs}" data-set="gs"></label><label for="gd">${T('dia')}<input id="gd" type="number" inputmode="numeric" value="${D.gd}" data-set="gd"></label></div><p class="soft" style="margin-top:10px">${T('goalS')}</p>
+ <h2 style="margin-top:26px">${T('priv')}</h2><p>${T('privS')}</p></section>`}};
+
+const ro=new ResizeObserver(()=>drawChart());
+let lastW=0;
+function drawChart(f){const c=$('chart');if(!c)return;const w=Math.round(c.clientWidth);if(!w||(!f&&w===lastW))return;lastW=w;c.innerHTML=chart(sum(range),w)}
+function render(){
+ document.documentElement.lang=D.lang;$('main').innerHTML=V[view]();
+ const busy=['wait','check','danger'].includes(view);$('nav').hidden=busy;$('nav').style.display=busy?'none':'';
+ $('nav').innerHTML=['home','trends','doctor','settings'].map(k=>`<button data-a="go" data-v="${k}" ${k===view?'aria-current="page"':''}>${ic(k)}${T(k)}</button>`).join('');
+ ro.disconnect();if($('chart')){ro.observe($('chart'));drawChart(1)}}
+function go(v){view=v;clearInterval(timer);$('toast').hidden=true;if(!['wait','check'].includes(v)){dropPhoto();draft=null;note=''}render();scrollTo(0,0);document.querySelector('main h1')?.focus({preventScroll:true});
+ if(v==='saved'){const end=Date.now()+6e4,f=()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));const c=$('count');if(c)c.textContent=left?`${left} ${T('secs')}`:T('ready');if(!left)clearInterval(timer)};f();timer=setInterval(f,500)}}
+let tt=0;function toast(m,undo){const e=$('toast');e.textContent=m;if(undo){const b=document.createElement('button');b.textContent=T('undo');b.onclick=()=>{undo();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?8000:3500)}
+function manual(){draft={t:Date.now(),s:'',d:'',p:'',man:1};note='';go('check')}
+
+const A={
+go:v=>go(v),type(){dropPhoto();manual()},typeKeep(){ctl?.abort();draft.man=1;note='';go('check')},cancel(){ctl?.abort();go(draft?.id?'trends':'home')},
+fake:async()=>readPhoto(await fakePhoto(0)),fakeH:async()=>readPhoto(await fakePhoto(1)),
+clear(){const o=D.r;D.r=o.filter(r=>!r.x);store();render();toast(T('cleared'),()=>{D.r=[...D.r,...o.filter(r=>r.x)];store();render()})},
+edit(v){const r=D.r.find(r=>r.id===v);if(!r)return;dropPhoto();draft={...r,p:r.p||''};note='';go('check')},
+step(v){const k=v[0],n=$('f'+k),base={s:120,d:80,p:70}[k];n.value=draft[k]=n.value===''?base:+n.value+(v[1]==='+'?1:-1)},
+save(){const s=+draft.s,d=+draft.d,p=draft.p===''?0:+draft.p,int=Number.isInteger;
+ const e=!int(s)||!int(d)||s<60||s>280||d<30||d>180||s<=d?'bad':p&&(!int(p)||p<30||p>220)?'badP':!draft.t||draft.t>Date.now()+6e4?'badT':'';
+ if(e){$('err').textContent=T(e);return}
+ const old=D.r.find(r=>r.id===draft.id),r={id:draft.id||'r'+Date.now(),t:draft.t,s,d,p};
+ const before=D.r.some(q=>q.id!==r.id&&r.t-q.t>=0&&r.t-q.t<15*6e4);
+ if(old)D.r=D.r.map(q=>q===old?r:q);else D.r.push(r);store();lastSaved=r;
+ if(isDanger(r))go('danger');else if(old){go('trends');toast(T('saved'))}else if(before){go('home');toast(`${T('saved')}: ${s}/${d}`)}else go('saved')},
+del(){const r=D.r.find(q=>q.id===draft.id);D.r=D.r.filter(q=>q!==r);store();go('trends');toast(T('deleted'),()=>{D.r.push(r);store();render()})},
+range(v){range=+v;render()},lang(v){D.lang=v;store();render()},pdf:savePDF,
+async copy(){try{await navigator.clipboard.writeText(text(sum(range)).s);toast(T('copied'))}catch(e){const s=getSelection(),q=document.createRange();q.selectNodeContents(document.querySelector('pre'));s.removeAllRanges();s.addRange(q)}},
+push(){const e=$('push');e.innerHTML=`<b>${T(new Date().getHours()<12?'dueAM':'duePM')}</b><span>${T('pushB')}</span>`;e.hidden=false}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
+$('push').onclick=()=>{$('push').hidden=true;go('home')};
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k||!draft)return;draft[k]=k==='t'?+new Date(e.target.value)||0:e.target.value});
+document.addEventListener('change',e=>{const el=e.target;if('file'in el.dataset){const f=el.files[0];el.value='';if(f)readPhoto(f);return}
+ const k=el.dataset.set;if(!k)return;const v=el.value;
+ if(k==='am'&&v&&v<'12:00'||k==='pm'&&v>='12:00')D[k]=v;else if(k==='gs'&&+v>=90&&+v<=200||k==='gd'&&+v>=50&&+v<=120)D[k]=Math.round(+v);else el.value=D[k];store()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='home')render()});
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({view:view==='wait'?'home':view,draft,range,note,lastSaved}));
+const boot=d=>{d=d||{};if(d.range)range=d.range;lastSaved=d.lastSaved||null;
+ if(d.view==='check'&&d.draft){draft=d.draft;note=d.note||'';view='check'}else if(V[d.view]&&!['wait','check'].includes(d.view)&&(lastSaved||!['danger','saved'].includes(d.view)))view=d.view;render()};
+hot?.ready?hot.ready(boot):boot();
+navigator.storage?.persist?.();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
