@@ -396,7 +396,7 @@ const big=(s,d)=>d===undefined?s:`<span${d>=100?' class="six"':''}>${s}<i>/</i>$
 const avgBig=a=>big(...bp(a).split('/'));
 const mark=r=>isDanger(r)||over(r)&&!isLow(r)?'above':isLow(r)?'lowW':'within';
 const chip=r=>`<span class="chip ${mark(r)==='within'?'':'hi'}">${T(mark(r))}</span>`;
-const row=r=>`<li><button class="row" data-a="edit" data-v="${r.id}" aria-label="${T('change')} ${r.s}/${r.d}, ${fD(r.t)} ${fT(r.t)}"><span>${fD(r.t)}<small>${fT(r.t)}${mark(r)==='within'?'':` · <span class="hi">${T(mark(r))}</span>`}${(r.g||[]).filter(t=>TAGS.includes(t)).map(t=>' · '+T('n'+t)).join('')}</small>${r.w?`<small class="said">“${esc(r.w)}”</small>`:''}</span><b>${r.s}/${r.d}</b>${ic('chev')}</button></li>`;
+const row=(r,i,plain)=>`<li><button class="row" data-a="edit" data-v="${r.id}" aria-label="${T('change')} ${r.s}/${r.d}, ${fD(r.t)} ${fT(r.t)}"><span>${fD(r.t)}<small>${fT(r.t)}${mark(r)==='within'||plain===true&&mark(r)==='above'?'':` · <span class="hi">${T(mark(r))}</span>`}${(r.g||[]).filter(t=>TAGS.includes(t)).map(t=>' · '+T('n'+t)).join('')}</small>${r.w?`<small class="said">“${esc(r.w)}”</small>`:''}</span><b>${r.s}/${r.d}</b>${ic('chev')}</button></li>`;
 const MARK='<svg viewBox="0 0 512 512" aria-hidden="true"><path d="M0 0h512v512H0z" fill="#0b63d8"/><path d="M96 344H176V168L336 344V168H416" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><circle cx="416" cy="168" r="40" fill="#ff8a65"/></svg>';
 const brand=c=>`<div class="brand ${c||''}">${MARK}<span>Nivela</span></div>`;
 const phone=(x,y,q)=>`<rect x="${x}" y="${y}" width="104" height="186" rx="19" fill="#1d1d1f" stroke="#6b7c8f" stroke-width="2"/><rect x="${x+6}" y="${y+6}" width="92" height="174" rx="14" fill="#fff"/>${q}`;
@@ -443,7 +443,7 @@ const add=l=>`<button class="b main" data-a="type">${ic('plus')}${T(l)}</button>
 let shown=60;
 function history(){
  const l=sorted();if(!l.length)return'';let m='',h='';
- l.slice(0,shown).forEach(r=>{const k=new Date(r.t).toLocaleDateString(loc(),{month:'long',year:'numeric'});if(k!==m){h+=(m?'</ul>':'')+`<p class="mon">${k}</p><ul class="log">`;m=k}h+=row(r)});
+ l.slice(0,shown).forEach(r=>{const k=new Date(r.t).toLocaleDateString(loc(),{month:'long',year:'numeric'});if(k!==m){h+=(m?'</ul>':'')+`<p class="mon">${k}</p><ul class="log">`;m=k}h+=row(r,0,true)});
  return`<section class="card"><h2>${T('list')}</h2>${h}</ul>${l.length>shown?`<button class="b" data-a="more">${T('older')}</button>`:''}</section>`}
 let erasing=false;
 const restBtn=c=>`<label class="b ${c}">${T('restB')}<input id="rest" type="file" accept=".json,application/json,text/plain"></label>`;
