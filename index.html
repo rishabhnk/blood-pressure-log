@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Blood pressure log</title>
-<meta name="claude:search" content="A phone-sized blood pressure diary in English and Spanish. Type in the numbers from a home monitor and save. Shows trends, sets calendar reminders, and a doctor summary with a QR code and PDF. Large type, white cards on light gray, blue buttons and a black panel for the latest reading. Also called a BP tracker or home blood pressure log.">
+<meta name="claude:search" content="A phone-sized blood pressure diary in English and Spanish. Type in the numbers from a home monitor and save. Shows trends and a picture guide to measuring, sets a checking schedule, backs up to a file, and a doctor summary with a QR code and PDF. Large type, white cards on light gray, blue buttons and a black panel for the latest reading. Also called a BP tracker or home blood pressure log.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BP log">
 <style>
 @font-face{font-family:"Public Sans";src:url(public-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -121,6 +123,14 @@ details summary{font-weight:600;min-height:44px;display:flex;align-items:center;
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;letter-spacing:0;background:var(--fill);padding:14px;border-radius:14px;margin:6px 0 0}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.two label{font-size:16px;color:var(--soft)}.two input{margin-top:6px}
 .two input[type=time]{padding:8px;text-align:center;font-weight:600}
+.stop.low{background:#0b3d78}.stop.low li::before{color:#0b3d78}.stop.low li:first-child{color:#0b2f5c}.stop.low li:first-child::before{background:#0b3d78;color:#fff}.stop.low .b{color:#fff}.stop.low .b.main{color:#0b2f5c}
+.step{padding:0;overflow:hidden}.step svg{display:block;width:100%;height:auto;background:light-dark(#e8f1fb,#10243c)}.step div{padding:20px 22px 22px}.step h2{margin-bottom:8px}
+.tags{display:grid;gap:8px}.tags button{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:8px 18px;border:0;border-radius:16px;background:var(--fill);font-weight:600;text-align:left}.tags svg{width:24px;height:24px;visibility:hidden}.tags [aria-pressed=true]{background:var(--pri);color:#fff}.tags [aria-pressed=true] svg{visibility:visible}
+.b input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}label.b{cursor:pointer}.b:focus-within{outline:3px solid var(--link);outline-offset:3px}
+.note{color:var(--soft)}.back{justify-self:start;background:none;border:0;color:var(--link);font-weight:600;min-height:44px;padding:0 4px;margin:-22px 0 -6px}
+.facts{margin:0;display:grid;gap:14px}.facts dt{color:var(--soft);font-size:16px}.facts dd{margin:0;font-size:22px;font-weight:600}
+.poster ol{margin:18px 0 0;padding-left:26px;display:grid;gap:8px}
+@media print{body{background:#fff;color:#000}nav,#toast,.noprint{display:none!important}.poster{padding:0;background:#fff;color:#000}.poster .qr{max-width:360px}main{padding:0}}
 @media(max-width:350px){main{padding-inline:12px}nav button{font-size:13px;letter-spacing:-.03em}.pair .card{padding:16px 12px}.pair .big{font-size:25px}.stop .big{font-size:58px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -134,10 +144,16 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;letter-spacing:0;
 {
 /* ---------- Words. The two "danger" blocks need clinic approval before real use. ---------- */
 const W={
-en:{due:'Time to check your blood pressure',homeT:'Your blood pressure',slots:(n,a)=>`${n} of ${a} done`,lastN:'Number of days',older:'Show older readings',
- welT:'Your blood pressure. All in one place.',welS:'Add your first reading to get started.',first:'Add my first reading',wel1:'Write down each reading in seconds, then show your doctor a simple summary.',wel2:'Your readings are saved on this phone. No account and no name needed.',wel3:'No one is watching your readings. In an emergency, call 911.',setRem:'Set up reminders',
- often:'How many times a day?',off:'Off',what:'What times?',remN:'Time',which:'Which days?',cal:'Add to my calendar',calS:'This saves a calendar file. Open it and choose Add. Your phone will then alert you at these times. If you change the times later, delete the old alerts from your calendar and add them again.',calOk:'Calendar file saved. Open it to add your reminders.',oneDay:'Choose at least one day.',
- mine:'Your readings',privS:'Your readings are saved on this phone and are not sent to anyone unless you share them. If you delete the app or clear your browser data, they are erased.',erase:'Erase all readings',eraseQ:n=>n===1?'Erase your reading? This cannot be undone.':`Erase all ${n} readings? This cannot be undone.`,eraseY:'Yes, erase everything',eraseN:'Keep my readings',erased:'All readings erased',full:'This phone could not save your reading. Write it down on paper.',ev:'Check my blood pressure',evD:'Sit and rest for a few minutes first. Then add your reading:',add:'Add a reading',enterSub:'Copy them from your monitor.',within:'Within goal',week:'Last 7 days',home:'Home',trends:'Trends',doctor:'My doctor',settings:'Settings',
+en:{rem:'When to check',setRem:'Set my schedule',alarm:'The Home screen shows when a reading is due. The app cannot alert you when it is closed, so set an alarm on your phone for these times.',backT:'Back up your readings',backS:'Save a copy in case you lose or change your phone. Keep the file private. It holds your readings.',backB:'Save a backup',restB:'Restore from a backup',backOk:'Backup saved. Keep it somewhere safe.',restOk:n=>n?`${n} ${n===1?'reading':'readings'} restored`:'Those readings are already here',restBad:'That file is not a backup from this app.',nudge:n=>`You have ${n} new readings that are not backed up.`,
+ gT:'How to measure',gS:'Small things can change your numbers. Follow these steps each time.',gB:'How to measure correctly',back:'Back',
+ g1:'30 minutes before',g1s:'No coffee, smoking or exercise. Use the bathroom before you start.',g2:'Sit quietly for 5 minutes',g2s:'Rest your back against the chair. Keep both feet flat on the floor and do not cross your legs.',g3:'Cuff on bare skin, at heart level',g3s:'Put the cuff on your bare upper arm, just above the bend of your elbow. Rest your arm on a table. A cuff that is too small or too big can give wrong numbers, so ask your clinic to check the size.',g4:'Stay still and do not talk',g4s:'Keep quiet while the monitor is working. Put your phone down.',g5:'Take two readings',g5s:'Wait one minute between them. Write down both.',gF:'If your doctor gave you different instructions, follow those.',
+ lT:'This reading is low',l1:'Call 911 now if you faint, feel confused, have chest pain or trouble breathing, or your skin is cold and clammy.',l2:'If you feel dizzy or weak, sit or lie down. Then call your doctor’s office today.',l3:'If you feel fine, rest for a few minutes and check again.',
+ noteT:'Anything to tell your doctor?',tm:'I missed my medicine',td:'I feel dizzy',tp:'I am in pain',nm:'Missed medicine',nd:'Dizzy',np:'In pain',
+ sT:'Settings from your clinic',sS:'Your clinic made these for you. You can change them later in Settings.',sY:'Use these settings',sN:'Not now',sOk:'Settings saved',sGoal:'Blood pressure goal',sBelow:'Below',sRem:'When to check',sNone:'No set times',every:'every day',
+ cB:'For clinic staff',cT:'Make a setup code',cS:'Choose the settings. Your patient scans the code and the app is ready for them. Do not add patient names.',cLang:'Patient’s language',cP:'Print this page',cL:'Copy the link',pT:'Your blood pressure app',p1:'Scan this code with your phone’s camera.',p2:'Tap “Use these settings.”',p3:'Add the page to your home screen from the Share or menu button.',p4:'Always open the app from its home screen icon.',due:'Time to check your blood pressure',homeT:'Your blood pressure',slots:(n,a)=>`${n} of ${a} done`,lastN:'Number of days',older:'Show older readings',
+ welT:'Your blood pressure. All in one place.',welS:'Add your first reading to get started.',first:'Add my first reading',wel1:'Write down each reading in seconds, then show your doctor a simple summary.',wel2:'Your readings are saved on this phone. No account and no name needed.',wel3:'No one is watching your readings. In an emergency, call 911.',
+ often:'How many times a day?',off:'Off',what:'What times?',remN:'Time',which:'Which days?',oneDay:'Choose at least one day.',
+ mine:'Your readings',privS:'Your readings are saved on this phone and are not sent to anyone unless you share them. If you delete the app or clear your browser data, they are erased.',erase:'Erase all readings',eraseQ:n=>n===1?'Erase your reading? This cannot be undone.':`Erase all ${n} readings? This cannot be undone.`,eraseY:'Yes, erase everything',eraseN:'Keep my readings',erased:'All readings erased',full:'This phone could not save your reading. Write it down on paper.',add:'Add a reading',enterSub:'Copy them from your monitor.',within:'Within goal',week:'Last 7 days',home:'Home',trends:'Trends',doctor:'My doctor',settings:'Settings',
  next:'Next reading',today:'today',tomorrow:'tomorrow',at:'at',
  done:'You are all set for now',last:'Last reading',none:'No readings yet',
  recent:'Recent readings',all:'See all readings',
@@ -155,12 +171,18 @@ en:{due:'Time to check your blood pressure',homeT:'Your blood pressure',slots:(n
  avg:'Average',am:'Morning',pm:'Afternoon and evening',goal:'goal',above:'Above goal',list:'All readings',change:'Edit',del:'Delete this reading',deleted:'Reading deleted',undo:'Undo',
  down:n=>`Your top number is ${n} points lower than the week before.`,up:n=>`Your top number is ${n} points higher than the week before.`,same:'About the same as the week before.',
  docT:'Show this to your doctor',docS:'Your doctor can scan this code. It works without a phone number or your name.',pdf:'Save as a PDF',copy:'Copy as text',copied:'Copied',see:'What the code says',pdfNo:'The PDF could not be saved here. You can copy the text instead.',qrCut:'Only the most recent days fit in the code. The PDF has everything.',noData:'No readings in these days.',
- lang:'Language',rem:'Reminder times',
+ lang:'Language',
  goalT:'Blood pressure goal',goalS:'Ask your doctor what your goal should be.'},
-es:{due:'Es hora de medir su presión',homeT:'Su presión arterial',slots:(n,a)=>`${n} de ${a} hechas`,lastN:'Número de días',older:'Ver mediciones anteriores',
- welT:'Su presión arterial. Todo en un solo lugar.',welS:'Agregue su primera medición para comenzar.',first:'Agregar mi primera medición',wel1:'Anote cada medición en segundos y muestre a su doctor un resumen sencillo.',wel2:'Sus mediciones se guardan en este teléfono. No necesita cuenta ni dar su nombre.',wel3:'Nadie está vigilando sus mediciones. En una emergencia, llame al 911.',setRem:'Configurar recordatorios',
- often:'¿Cuántas veces al día?',off:'No',what:'¿A qué horas?',remN:'Hora',which:'¿Qué días?',cal:'Agregar a mi calendario',calS:'Esto guarda un archivo de calendario. Ábralo y elija Agregar. Su teléfono le avisará a estas horas. Si cambia las horas después, borre los avisos anteriores de su calendario y agréguelos otra vez.',calOk:'Archivo de calendario guardado. Ábralo para agregar sus recordatorios.',oneDay:'Elija al menos un día.',
- mine:'Sus mediciones',privS:'Sus mediciones se guardan en este teléfono y no se envían a nadie a menos que usted las comparta. Si borra la aplicación o los datos del navegador, se borran.',erase:'Borrar todas las mediciones',eraseQ:n=>n===1?'¿Borrar su medición? Esto no se puede deshacer.':`¿Borrar las ${n} mediciones? Esto no se puede deshacer.`,eraseY:'Sí, borrar todo',eraseN:'Conservar mis mediciones',erased:'Se borraron todas las mediciones',full:'Este teléfono no pudo guardar su medición. Anótela en papel.',ev:'Medir mi presión arterial',evD:'Primero siéntese y descanse unos minutos. Después agregue su medición:',add:'Agregar medición',enterSub:'Cópielos de su monitor.',within:'Dentro de la meta',week:'Últimos 7 días',home:'Inicio',trends:'Tendencia',doctor:'Mi doctor',settings:'Ajustes',
+es:{rem:'Cuándo medirse',setRem:'Elegir mi horario',alarm:'La pantalla de inicio muestra cuándo le toca medirse. La aplicación no puede avisarle cuando está cerrada, así que ponga una alarma en su teléfono a estas horas.',backT:'Guarde una copia de sus mediciones',backS:'Guarde una copia por si pierde o cambia su teléfono. Mantenga el archivo privado. Contiene sus mediciones.',backB:'Guardar una copia',restB:'Recuperar de una copia',backOk:'Copia guardada. Consérvela en un lugar seguro.',restOk:n=>n?`${n} ${n===1?'medición recuperada':'mediciones recuperadas'}`:'Esas mediciones ya están aquí',restBad:'Ese archivo no es una copia de esta aplicación.',nudge:n=>`Tiene ${n} mediciones nuevas sin copia.`,
+ gT:'Cómo medirse',gS:'Las cosas pequeñas pueden cambiar sus números. Siga estos pasos cada vez.',gB:'Cómo medirse correctamente',back:'Atrás',
+ g1:'30 minutos antes',g1s:'No tome café, no fume y no haga ejercicio. Vaya al baño antes de empezar.',g2:'Siéntese tranquilo 5 minutos',g2s:'Apoye la espalda en la silla. Ponga los dos pies planos en el piso y no cruce las piernas.',g3:'Brazalete sobre la piel, a la altura del corazón',g3s:'Ponga el brazalete en la parte de arriba del brazo, sin ropa, justo arriba del doblez del codo. Apoye el brazo en una mesa. Un brazalete muy chico o muy grande puede dar números equivocados. Pida a su clínica que revise el tamaño.',g4:'No se mueva ni hable',g4s:'Guarde silencio mientras el monitor funciona. Deje el teléfono a un lado.',g5:'Mídase dos veces',g5s:'Espere un minuto entre las dos. Anote las dos.',gF:'Si su doctor le dio otras instrucciones, siga esas.',
+ lT:'Esta medición es baja',l1:'Llame al 911 ahora si se desmaya, se siente confundido, tiene dolor de pecho o dificultad para respirar, o tiene la piel fría y húmeda.',l2:'Si se siente mareado o débil, siéntese o acuéstese. Después llame hoy al consultorio de su doctor.',l3:'Si se siente bien, descanse unos minutos y mida otra vez.',
+ noteT:'¿Algo que decirle a su doctor?',tm:'No tomé mi medicina',td:'Me siento mareado',tp:'Tengo dolor',nm:'No tomó medicina',nd:'Mareo',np:'Dolor',
+ sT:'Ajustes de su clínica',sS:'Su clínica los preparó para usted. Puede cambiarlos después en Ajustes.',sY:'Usar estos ajustes',sN:'Ahora no',sOk:'Ajustes guardados',sGoal:'Meta de presión arterial',sBelow:'Menos de',sRem:'Cuándo medirse',sNone:'Sin horario fijo',every:'todos los días',
+ cB:'Para el personal de la clínica',cT:'Crear un código',cS:'Elija los ajustes. Su paciente escanea el código y la aplicación queda lista. No agregue nombres de pacientes.',cLang:'Idioma del paciente',cP:'Imprimir esta página',cL:'Copiar el enlace',pT:'Su aplicación de presión arterial',p1:'Escanee este código con la cámara de su teléfono.',p2:'Toque “Usar estos ajustes”.',p3:'Agregue la página a su pantalla de inicio desde el botón Compartir o el menú.',p4:'Abra siempre la aplicación desde su icono.',due:'Es hora de medir su presión',homeT:'Su presión arterial',slots:(n,a)=>`${n} de ${a} hechas`,lastN:'Número de días',older:'Ver mediciones anteriores',
+ welT:'Su presión arterial. Todo en un solo lugar.',welS:'Agregue su primera medición para comenzar.',first:'Agregar mi primera medición',wel1:'Anote cada medición en segundos y muestre a su doctor un resumen sencillo.',wel2:'Sus mediciones se guardan en este teléfono. No necesita cuenta ni dar su nombre.',wel3:'Nadie está vigilando sus mediciones. En una emergencia, llame al 911.',
+ often:'¿Cuántas veces al día?',off:'No',what:'¿A qué horas?',remN:'Hora',which:'¿Qué días?',oneDay:'Elija al menos un día.',
+ mine:'Sus mediciones',privS:'Sus mediciones se guardan en este teléfono y no se envían a nadie a menos que usted las comparta. Si borra la aplicación o los datos del navegador, se borran.',erase:'Borrar todas las mediciones',eraseQ:n=>n===1?'¿Borrar su medición? Esto no se puede deshacer.':`¿Borrar las ${n} mediciones? Esto no se puede deshacer.`,eraseY:'Sí, borrar todo',eraseN:'Conservar mis mediciones',erased:'Se borraron todas las mediciones',full:'Este teléfono no pudo guardar su medición. Anótela en papel.',add:'Agregar medición',enterSub:'Cópielos de su monitor.',within:'Dentro de la meta',week:'Últimos 7 días',home:'Inicio',trends:'Tendencia',doctor:'Mi doctor',settings:'Ajustes',
  next:'Próxima medición',today:'hoy',tomorrow:'mañana',at:'a las',
  done:'Todo listo por ahora',last:'Última medición',none:'Todavía no hay mediciones',
  recent:'Mediciones recientes',all:'Ver todas las mediciones',
@@ -178,7 +200,7 @@ es:{due:'Es hora de medir su presión',homeT:'Su presión arterial',slots:(n,a)=
  avg:'Promedio',am:'Mañana',pm:'Tarde y noche',goal:'meta',above:'Sobre la meta',list:'Todas las mediciones',change:'Editar',del:'Borrar esta medición',deleted:'Medición borrada',undo:'Deshacer',
  down:n=>`Su número de arriba bajó ${n} puntos comparado con la semana anterior.`,up:n=>`Su número de arriba subió ${n} puntos comparado con la semana anterior.`,same:'Casi igual que la semana anterior.',
  docT:'Muestre esto a su doctor',docS:'Su doctor puede escanear este código. Funciona sin número de teléfono y sin su nombre.',pdf:'Guardar como PDF',copy:'Copiar como texto',copied:'Copiado',see:'Lo que dice el código (en inglés)',pdfNo:'No se pudo guardar el PDF aquí. Puede copiar el texto.',qrCut:'En el código solo caben los días más recientes. El PDF tiene todo.',noData:'No hay mediciones en estos días.',
- lang:'Idioma',rem:'Horas de recordatorio',
+ lang:'Idioma',
  goalT:'Meta de presión arterial',goalS:'Pregunte a su doctor cuál debe ser su meta.'}};
 const HIGH_S=180,HIGH_D=120,DAY=864e5,KEY='bplog1',$=i=>document.getElementById(i);
 const pad=n=>String(n).padStart(2,'0');
@@ -196,6 +218,12 @@ const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));return true}cat
 store();
 const T=k=>W[D.lang][k];
 const sorted=()=>[...D.r].sort((a,b)=>b.t-a.t);
+const TAGS=['m','d','p'],LOW_S=90,LOW_D=60,LOW_ON=false; // LOW_ON: show patients the low-reading screen once the doctor approves its wording
+const isLow=r=>!isDanger(r)&&(r.s<LOW_S||r.d<LOW_D);
+const okBP=(s,d)=>Number.isInteger(s)&&Number.isInteger(d)&&s>=60&&s<=280&&d>=30&&d<=180&&s>d;
+const okPul=p=>Number.isInteger(p)&&p>=30&&p<=220;
+const okGoal=(s,d)=>Number.isInteger(s)&&Number.isInteger(d)&&s>=90&&s<=200&&d>=50&&d<=120;
+const okRem=m=>!!m&&Array.isArray(m.times)&&m.times.length<=4&&m.times.every(t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t))&&Array.isArray(m.days)&&m.days.length>0&&m.days.every((d,i)=>Number.isInteger(d)&&d>=0&&d<7&&m.days.indexOf(d)===i);
 const over=r=>r.s>=D.gs||r.d>=D.gd;
 
 let view='home',draft=null,range=14,timer=0,left=0,lastSaved=null;
@@ -214,15 +242,15 @@ function sum(n){
  const end=addDays(dayStart(Date.now()),1),from=addDays(end,-n),a=D.r.filter(r=>r.t>=from&&r.t<end).sort((x,y)=>x.t-y.t);
  const start=a.length?dayStart(a[0].t):from,am=a.filter(isAM),pm=a.filter(r=>!isAM(r)),pu=a.filter(r=>r.p);
  return{n,a,am,pm,from,start,end,avg:bp(a),days:new Set(a.map(r=>dayStart(r.t))).size,span:Math.round((dayStart(Date.now())-start)/DAY)+1,
-  over:a.filter(over).length,danger:a.filter(isDanger).length,pulse:pu.length?mean(pu,'p'):'--',
+  over:a.filter(over).length,danger:a.filter(isDanger).length,low:a.filter(isLow).length,tag:TAGS.map(t=>a.filter(r=>r.g?.includes(t)).length),pulse:pu.length?mean(pu,'p'):'--',
   rs:a.length?`${Math.min(...a.map(r=>r.s))}-${Math.max(...a.map(r=>r.s))}`:'--',rd:a.length?`${Math.min(...a.map(r=>r.d))}-${Math.max(...a.map(r=>r.d))}`:'--'}}
 const md=t=>{const d=new Date(t);return`${pad(d.getMonth()+1)}/${pad(d.getDate())}`};
 const pct=z=>z.a.length?Math.round(100*z.over/z.a.length):0;
 function text(z,cap=1e9){
  const head=[`HOME BLOOD PRESSURE ${md(z.start)}-${md(Date.now())}/${new Date().getFullYear()}`,
   `Average ${z.avg} (${z.a.length} readings, ${z.days} of ${z.span} days)`,`AM average ${bp(z.am)} (n=${z.am.length}); PM average ${bp(z.pm)} (n=${z.pm.length})`,
-  `Range: SBP ${z.rs}, DBP ${z.rd}. Average pulse ${z.pulse}`,`At or above ${D.gs}/${D.gd}: ${z.over} of ${z.a.length} (${pct(z)}%)`,`At or above ${HIGH_S}/${HIGH_D}: ${z.danger}`];
- const by=new Map;z.a.forEach(r=>{const k=dayStart(r.t);by.has(k)||by.set(k,[[],[]]);by.get(k)[isAM(r)?0:1].push(`${r.s}/${r.d}`)});
+  `Range: SBP ${z.rs}, DBP ${z.rd}. Average pulse ${z.pulse}`,`At or above ${D.gs}/${D.gd}: ${z.over} of ${z.a.length} (${pct(z)}%)`,`At or above ${HIGH_S}/${HIGH_D}: ${z.danger}. Below ${LOW_S}/${LOW_D}: ${z.low}`,...(z.tag.some(Boolean)?[`Patient notes: missed medicine (m) ${z.tag[0]}, dizzy (d) ${z.tag[1]}, in pain (p) ${z.tag[2]}`]:[])];
+ const by=new Map;z.a.forEach(r=>{const k=dayStart(r.t);by.has(k)||by.set(k,[[],[]]);by.get(k)[isAM(r)?0:1].push(`${r.s}/${r.d}${r.g?.length?` (${r.g.join('')})`:''}`)});
  let rows=[...by].map(([k,[a,p]])=>md(k)+(a.length?' AM '+a.join(', '):'')+(p.length?' PM '+p.join(', '):'')),cut=false;
  while(rows.length>1&&[...head,...rows].join('\n').length>cap){rows.shift();cut=true}
  return{s:[...head,...(cut?['Most recent days only:']:[]),...rows,'Measured at home and entered by the patient.'].join('\n'),cut}}
@@ -250,28 +278,67 @@ async function savePDF(){
  t('Patient name is not collected by this app. Verify identity before filing.',M,y+=15,9);
  y+=44;t(z.avg,M,y,38,1);t(`Average of ${z.a.length} readings`,M,y+16,10);
  [['AM average',bp(z.am)],['PM average',bp(z.pm)],[`At or above ${D.gs}/${D.gd}`,`${pct(z)}%`],['Average pulse',z.pulse]].forEach(([k,v],i)=>{t(v,220+i*92,y-6,17,1);t(k,220+i*92,y+16,9)});
- t(`Range: SBP ${z.rs}, DBP ${z.rd}     Days with a reading: ${z.days} of ${z.span}     At or above ${HIGH_S}/${HIGH_D}: ${z.danger}`,M,y+=42,10);
+ t(`Range: SBP ${z.rs}, DBP ${z.rd}     Days with a reading: ${z.days} of ${z.span}     At or above ${HIGH_S}/${HIGH_D}: ${z.danger}     Below ${LOW_S}/${LOW_D}: ${z.low}`,M,y+=42,9.5);
+ if(z.tag.some(Boolean))t(`Patient notes: missed medicine (m) ${z.tag[0]}     dizzy (d) ${z.tag[1]}     in pain (p) ${z.tag[2]}`,M,y+=15,9.5);
  y+=14;const H=190,g=geo(z,WD-2*M,H,28,60,12,20),X=v=>M+g.x(v),Y=v=>y+g.y(v);
  o.setLineWidth(.4);for(let v=g.lo;v<=g.hi;v+=20){o.setDrawColor(205,215,222);o.line(M+28,Y(v),WD-M-60,Y(v));t(v,M+22,Y(v)+3,8,0,'right')}
  o.setDrawColor(16,34,58);o.setLineDashPattern([4,3],0);for(const v of[D.gs,D.gd]){o.line(M+28,Y(v),WD-M-60,Y(v));t(`Goal ${v}`,WD-M-56,Y(v)+3,8)}o.setLineDashPattern([],0);
  for(const[k,c]of[['s',[11,90,150]],['d',[122,63,152]]]){o.setDrawColor(...c);o.setFillColor(...c);o.setLineWidth(1.4);z.a.forEach((r,i)=>{const p=z.a[i-1];if(p)o.line(X(p.t),Y(p[k]),X(r.t),Y(r[k]));o.circle(X(r.t),Y(r[k]),1.8,'F')})}
  const step=Math.max(1,Math.ceil(z.span/7));for(let i=0;i<z.span;i+=step)t(md(addDays(z.start,i)),X(addDays(z.start,i)),y+H-4,8);
- y+=H+20;const top0=y;let col=0;const head=()=>{const x=M+col*176;t('Date and time',x,y,9,1);t('BP',x+92,y,9,1);t('Pulse',x+134,y,9,1);y+=13};head();
+ y+=H+20;const top0=y;let col=0;const head=()=>{const x=M+col*176;t('Date and time',x,y,9,1);t('BP',x+92,y,9,1);t('Pulse',x+128,y,9,1);if(z.tag.some(Boolean))t('Note',x+154,y,9,1);y+=13};head();
  for(const r of[...z.a].reverse()){if(y>735){col++;y=o.getNumberOfPages()>1?56:top0;if(col>2){o.addPage();col=0;y=56}head()}
-  const x=M+col*176;t(`${md(r.t)} ${new Date(r.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/\s/g,' ')}`,x,y,9);t(`${r.s}/${r.d}`+(over(r)?' *':''),x+92,y,9,over(r));t(r.p||'-',x+134,y,9);y+=13}
+  const x=M+col*176;t(`${md(r.t)} ${new Date(r.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/\s/g,' ')}`,x,y,9);t(`${r.s}/${r.d}`+(over(r)?' *':''),x+92,y,9,over(r));t(r.p||'-',x+128,y,9);if(r.g?.length)t(r.g.join(''),x+154,y,9);y+=13}
  t(`* At or above goal of ${D.gs}/${D.gd}. Measured at home and entered by the patient. Not monitored in real time.`,M,764,8);
  const name=`blood-pressure-${local(Date.now()).slice(0,10)}.pdf`;
  try{const f=new File([o.output('blob')],name,{type:'application/pdf'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}}
   o.save(name)}catch(e){toast(T('pdfNo'))}}
 
-/* ---------- Calendar reminders: one repeating event with an alert per time ---------- */
-function ics(){
- const u=new Date().toISOString().replace(/[-:]|\.\d+/g,''),dn=['SU','MO','TU','WE','TH','FR','SA'],ds=D.rem.days,rule=ds.length===7?'FREQ=DAILY':'FREQ=WEEKLY;BYDAY='+ds.map(d=>dn[d]).join(',');
- const fold=l=>l.replace(/(.{60})(?=.)/gu,'$1\r\n '),esc=t=>t.replace(/[\\;,]/g,'\\$&');
- const ev=[...new Set(slots())].map(h=>{let k=0;while(!isOn(addDays(dayStart(Date.now()),k))||atTime(h,k)<=Date.now())k++;
-  return['BEGIN:VEVENT',`UID:bp-${h.replace(':','')}-${u}@bp-log`,`DTSTAMP:${u}`,`DTSTART:${local(atTime(h,k)).replace(/[-:]/g,'')}00`,'DURATION:PT10M','RRULE:'+rule,'SUMMARY:'+esc(T('ev')),'DESCRIPTION:'+esc(T('evD')+' '+location.origin+location.pathname),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:'+esc(T('ev')),'END:VALARM','END:VEVENT']});
- return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Blood pressure log//EN','CALSCALE:GREGORIAN',...ev.flat(),'END:VCALENDAR',''].map(fold).join('\r\n')}
+/* ---------- Backup file: everything in it is checked again before it is used ---------- */
+async function backup(){
+ const data=JSON.stringify({app:'bp-log',v:1,saved:new Date().toISOString(),readings:D.r,rem:D.rem,gs:D.gs,gd:D.gd,lang:D.lang}),name=`blood-pressure-backup-${local(Date.now()).slice(0,10)}.json`,f=new File([data],name,{type:'application/json'});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return;saveFile(f,name)}}else saveFile(f,name);
+ D.bk=Date.now();store();render();toast(T('backOk'))}
+function saveFile(b,name){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+async function restore(file){
+ let o;try{if(file.size>5e6)throw 0;o=JSON.parse(await file.text());if(o.app!=='bp-log'||!Array.isArray(o.readings))throw 0}catch(e){return toast(T('restBad'))}
+ const key=r=>`${Math.floor(r.t/6e4)}|${r.s}|${r.d}`,have=new Set(D.r.map(key)),fresh=!D.r.length;let n=0;
+ for(const q of o.readings){if(!q||!Number.isFinite(q.t)||q.t<9e11||q.t>Date.now()+6e4||!okBP(q.s,q.d)||have.has(key(q)))continue;
+  const g=Array.isArray(q.g)?TAGS.filter(t=>q.g.includes(t)):[];have.add(key(q));D.r.push({id:`b${Date.now()}n${n++}`,t:q.t,s:q.s,d:q.d,p:okPul(q.p)?q.p:0,...(g.length?{g}:{})})}
+ if(fresh&&n){if(okRem(o.rem))D.rem={times:o.rem.times,days:o.rem.days};if(okGoal(o.gs,o.gd)){D.gs=o.gs;D.gd=o.gd}if(W[o.lang])D.lang=o.lang;D.bk=Date.now()}
+ const kept=store();go('home');toast(kept?T('restOk')(n):T('full'))}
+const unsaved=()=>D.r.filter(r=>(+String(r.id).replace(/^r(\d+).*/,'$1')||0)>(D.bk||0)).length;
+
+/* ---------- Clinic setup code: settings only, carried in the link after # ---------- */
+let pend=null,C={gs:130,gd:80,rem:{times:['07:30','19:30'],days:[0,1,2,3,4,5,6]},lang:'en'};
+const setupURL=c=>`${location.origin}${location.pathname}#setup=${c.gs}.${c.gd}.${c.rem.times.map(t=>t.replace(':','')).join('-')}.${c.rem.days.join('')}.${c.lang}`;
+function readSetup(){
+ const m=/^#setup=(\d{2,3})\.(\d{2,3})\.((?:\d{4})(?:-\d{4})*)?\.([0-6]{1,7})\.(en|es)$/.exec(location.hash);if(!m||D.su===location.hash)return;
+ const c={gs:+m[1],gd:+m[2],rem:{times:m[3]?m[3].split('-').map(t=>t.slice(0,2)+':'+t.slice(2)):[],days:[...m[4]].map(Number)},lang:m[5],code:location.hash};
+ if(okGoal(c.gs,c.gd)&&okRem(c.rem))pend=c}
+
+/* ---------- Pictures for the measuring guide ---------- */
+const SK='#b98260',SK2='#a06d4e';
+const person=()=>`<path d="M0 246H320" stroke="#9db4cc" stroke-width="3"/>
+ <path d="M76 88v158M76 190h92M160 190v56" fill="none" stroke="#5b6b7c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M124 178h62v56" fill="none" stroke="#27405e" stroke-width="28" stroke-linejoin="round"/><path d="M114 170h70v62" fill="none" stroke="#35557c" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/>
+ <path d="M172 230h30q14 2 14 16h-44z" fill="#1d1d1f"/>
+ <path d="M113 72h20v26h-20z" fill="${SK2}"/><path d="M90 110q2-22 26-22h12q22 2 24 24l-2 72H88z" fill="#f2f4f7"/><path d="M90 110q2-22 26-22h3l-9 96H88z" fill="#d5dde6"/>
+ <circle cx="126" cy="54" r="25" fill="${SK}"/><path d="M151 55q7 6 0 9z" fill="${SK}"/><path d="M99 60q-6-36 27-36 22 0 25 20-18 2-30-2-2 12-10 14-4 10-12 4z" fill="#4a4f57"/><circle cx="143" cy="53" r="2.4" fill="#1d1d1f"/><path d="M140 66h7" stroke="#7a4b35" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M204 140h112M300 140v106" stroke="#8a6b4f" stroke-width="9" stroke-linecap="round"/>
+ <path d="M126 108 178 128" stroke="${SK}" stroke-width="19" stroke-linecap="round"/><path d="M178 127h66" stroke="${SK}" stroke-width="16" stroke-linecap="round"/><path d="M118 104 131 109" stroke="#f2f4f7" stroke-width="27" stroke-linecap="round"/>
+ <path d="M143 114 165 123" stroke="#0071e3" stroke-width="27"/><path d="M160 134q30 26 62 8t38-18" fill="none" stroke="#1d1d1f" stroke-width="3"/>
+ <rect x="256" y="100" width="50" height="36" rx="7" fill="#fff" stroke="#9aa7b4" stroke-width="2"/><rect x="262" y="106" width="28" height="24" rx="3" fill="#bfd0c0"/><circle cx="298" cy="118" r="4.5" fill="#0071e3"/>`;
+const no=(x,y,q)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="none" stroke="#d92d20" stroke-width="7"/><path d="M${x-q*.7} ${y-q*.7}l${q*1.4} ${q*1.4}" stroke="#d92d20" stroke-width="7"/>`;
+const bpm=(x,n)=>`<rect x="${x}" y="46" width="104" height="96" rx="16" fill="#fff" stroke="#9aa7b4" stroke-width="2.5"/><rect x="${x+13}" y="58" width="58" height="72" rx="7" fill="#bfd0c0"/><path d="M${x+24} 78h36M${x+24} 96h36M${x+38} 114h22" stroke="#2c3a30" stroke-width="8" stroke-linecap="round"/><circle cx="${x+87}" cy="114" r="9" fill="#0071e3"/><text x="${x+52}" y="172" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">${n}</text>`;
+const PIC=[
+ ()=>`<svg viewBox="0 0 320 180" aria-hidden="true"><path d="M42 74h46v36a16 16 0 0 1-16 16H58a16 16 0 0 1-16-16z" fill="#fff" stroke="#7b8794" stroke-width="3"/><path d="M88 82h7a11 11 0 0 1 0 22h-7" fill="none" stroke="#7b8794" stroke-width="4"/><path d="M55 64q-6-7 0-14M72 64q-6-7 0-14" fill="none" stroke="#7b8794" stroke-width="3.5" stroke-linecap="round"/>${no(66,90,48)}
+ <rect x="126" y="94" width="52" height="14" rx="3" fill="#fff" stroke="#7b8794" stroke-width="2.5"/><rect x="178" y="94" width="16" height="14" rx="3" fill="#e08a3c"/><path d="M194 86q8-8 0-16t2-16" fill="none" stroke="#7b8794" stroke-width="3.5" stroke-linecap="round"/>${no(160,90,48)}
+ <path d="M228 80v32M284 80v32M218 87v18M294 87v18M228 96h56" stroke="#4f6072" stroke-width="10" stroke-linecap="round"/>${no(256,92,48)}</svg>`,
+ ()=>`<svg viewBox="0 0 320 256" aria-hidden="true">${person()}</svg>`,
+ ()=>`<svg viewBox="66 62 200 112" aria-hidden="true">${person()}<path d="M70 118H262" stroke="#d92d20" stroke-width="2.2" stroke-dasharray="5 4"/><path d="M108 128c-9-7-12-10-12-14a6 6 0 0 1 12-3 6 6 0 0 1 12 3c0 4-3 7-12 14z" fill="#d92d20"/></svg>`,
+ ()=>`<svg viewBox="0 0 320 170" aria-hidden="true"><path d="M76 34h168a22 22 0 0 1 22 22v44a22 22 0 0 1-22 22H150l-32 28v-28H76a22 22 0 0 1-22-22V56a22 22 0 0 1 22-22z" fill="#fff" stroke="#9aa7b4" stroke-width="3"/><g fill="#4f6072"><circle cx="122" cy="78" r="9"/><circle cx="160" cy="78" r="9"/><circle cx="198" cy="78" r="9"/></g><path d="M92 26 232 140" stroke="#d92d20" stroke-width="9" stroke-linecap="round"/></svg>`,
+ ()=>`<svg viewBox="0 0 320 186" aria-hidden="true">${bpm(14,'1')}${bpm(202,'2')}<path d="M130 94h52m-12-11 13 11-13 11" fill="none" stroke="#0071e3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="157" y="72" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">1 min</text></svg>`];
 
 /* ---------- Screens ---------- */
 const I={home:'<path d="M4 12 13 4l9 8v10h-6v-6h-6v6H4z"/>',trends:'<path d="M3 21h20M4 16l6-6 4 4 8-9"/>',doctor:'<path d="M3 3h7v7H3zM16 3h7v7h-7zM3 16h7v7H3zM15 15h3v3h-3zM20 20h3v3h-3z"/>',settings:'<path d="M3 7h11M20 7h3M3 19h2M11 19h12"/><circle cx="17" cy="7" r="3"/><circle cx="8" cy="19" r="3"/>',plus:'<path d="M13 4v18M4 13h18"/>',minus:'<path d="M4 13h18"/>',chev:'<path d="m9 4 9 9-9 9"/>',heart:'<path d="M13 22C5 16.5 3.5 13 3.5 10A5 5 0 0 1 13 7.5 5 5 0 0 1 22.5 10c0 3-1.5 6.5-9.5 12z"/>',lock:'<rect x="5" y="11" width="16" height="11" rx="3"/><path d="M8.5 11V8a4.5 4.5 0 0 1 9 0v3"/>',info:'<circle cx="13" cy="13" r="10"/><path d="M13 12v6M13 8v.1"/>',ok:'<path d="m5 14 5 5L21 7"/>',sun:'<circle cx="13" cy="13" r="5"/><path d="M13 2v2M13 22v2M2 13h2M22 13h2M5 5l1.5 1.5M19.5 19.5 21 21M21 5l-1.5 1.5M6.5 19.5 5 21"/>',moon:'<path d="M22 15A10 10 0 1 1 11 4a8 8 0 0 0 11 11z"/>'};
@@ -279,7 +346,7 @@ const ic=k=>`<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-w
 const big=(s,d)=>d===undefined?s:`<span${d>=100?' class="six"':''}>${s}<i>/</i>${d}</span>`; // six digits need a smaller size
 const avgBig=a=>big(...bp(a).split('/'));
 const chip=r=>`<span class="chip ${over(r)?'hi':''}">${T(over(r)?'above':'within')}</span>`;
-const row=r=>`<li><button class="row" data-a="edit" data-v="${r.id}" aria-label="${T('change')} ${r.s}/${r.d}, ${fD(r.t)} ${fT(r.t)}"><span>${fD(r.t)}<small>${fT(r.t)}${over(r)?` · <span class="hi">${T('above')}</span>`:''}</small></span><b>${r.s}/${r.d}</b>${ic('chev')}</button></li>`;
+const row=r=>`<li><button class="row" data-a="edit" data-v="${r.id}" aria-label="${T('change')} ${r.s}/${r.d}, ${fD(r.t)} ${fT(r.t)}"><span>${fD(r.t)}<small>${fT(r.t)}${over(r)?` · <span class="hi">${T('above')}</span>`:''}${(r.g||[]).filter(t=>TAGS.includes(t)).map(t=>' · '+T('n'+t)).join('')}</small></span><b>${r.s}/${r.d}</b>${ic('chev')}</button></li>`;
 const segs=(name,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-a="${name}" data-v="${v}" aria-pressed="${v==cur}">${l}</button>`).join('')}</div>`;
 const ranges=()=>`<div><p class="foot" style="margin-bottom:8px">${T('lastN')}</p>`+segs('range',range,[7,14,30,90].map(n=>[n,`${n}`]))+'</div>';
 /* Each reminder time owns the part of the day closest to it; a reading in that part counts for it. */
@@ -312,21 +379,36 @@ function history(){
  l.slice(0,shown).forEach(r=>{const k=new Date(r.t).toLocaleDateString(loc(),{month:'long',year:'numeric'});if(k!==m){h+=(m?'</ul>':'')+`<p class="mon">${k}</p><ul class="log">`;m=k}h+=row(r)});
  return`<section class="card"><h2>${T('list')}</h2>${h}</ul>${l.length>shown?`<button class="b" data-a="more">${T('older')}</button>`:''}</section>`}
 let erasing=false;
+const restBtn=c=>`<label class="b ${c}">${T('restB')}<input id="rest" type="file" accept=".json,application/json,text/plain"></label>`;
+const back=v=>`<button class="back noprint" data-a="go" data-v="${v}">‹ ${T('back')}</button>`;
+const dayNames=()=>[...Array(7)].map((_,i)=>{const d=new Date(2026,1,1+i);return['narrow','short','long'].map(w=>d.toLocaleDateString(loc(),{weekday:w}))});
+const clock=h=>fT(atTime(h));
+/* The schedule controls, used for the patient's own settings (p = '') and the clinic's code (p = 'c') */
+const sched=(m,p)=>`<p class="fld">${T('often')}</p>${segs(p+'times',m.times.length,[0,1,2,3,4].map(k=>[k,k?k+'×':T('off')]))}${m.times.length?`<p class="fld">${T('what')}</p><div class="two">${m.times.map((t,i)=>`<label for="${p}t${i}">${T('remN')} ${i+1}<input id="${p}t${i}" type="time" value="${t}" data-time="${i}" data-p="${p}"></label>`).join('')}</div><p class="fld">${T('which')}</p><div class="days">${dayNames().map(([a,,b],i)=>`<button data-a="${p}day" data-v="${i}" aria-label="${b}" aria-pressed="${m.days.includes(i)}">${a}</button>`).join('')}</div>`:''}`;
+const goals=(o,p)=>`<div class="two"><label for="${p}gs">${T('sys')}<input id="${p}gs" type="number" inputmode="numeric" value="${o.gs}" data-set="gs" data-p="${p}"></label><label for="${p}gd">${T('dia')}<input id="${p}gd" type="number" inputmode="numeric" value="${o.gd}" data-set="gd" data-p="${p}"></label></div>`;
+const facts=c=>`<dl class="facts"><div><dt>${T('sGoal')}</dt><dd>${T('sBelow')} ${c.gs}/${c.gd}</dd></div><div><dt>${T('sRem')}</dt><dd>${c.rem.times.length?[...c.rem.times].sort().map(clock).join(', ')+'<br>'+(c.rem.days.length===7?T('every'):[...c.rem.days].sort().map(d=>dayNames()[d][1]).join(', ')):T('sNone')}</dd></div></dl>`;
 const V={
 home(){const l=sorted(),r=l[0],q=due();
  if(!r)return`<div class="top"><h1 tabindex="-1">${T('welT')}</h1><p class="sub">${T('welS')}</p></div>${add('first')}
-  <section class="card"><ul class="tips"><li>${ic('heart')}<span>${T('wel1')}</span></li><li>${ic('lock')}<span>${T('wel2')}</span></li><li>${ic('info')}<span>${T('wel3')}</span></li></ul></section><button class="b" data-a="go" data-v="settings">${T('setRem')}</button>`;
+  <section class="card"><ul class="tips"><li>${ic('heart')}<span>${T('wel1')}</span></li><li>${ic('lock')}<span>${T('wel2')}</span></li><li>${ic('info')}<span>${T('wel3')}</span></li></ul></section><div class="btns"><button class="b" data-a="go" data-v="guide">${T('gB')}</button><button class="b" data-a="go" data-v="settings">${T('setRem')}</button>${restBtn('')}</div>`;
  const k=q.n?.[1],w=q.n?(k===0?T('today'):k===1?T('tomorrow'):new Date(q.n[0]).toLocaleDateString(loc(),{weekday:'long'})):'';
  return`<div class="top"><h1 tabindex="-1">${q.h}</h1>${q.n?`<p class="sub">${T('next')}: ${w} ${T('at')} ${fT(q.n[0])}</p>`:''}</div>
  ${add('add')}<section class="hero"><p class="lbl">${T('last')}</p><div class="big">${big(r.s,r.d)}</div>${chip(r)}<p class="lbl" style="margin-top:14px">${fD(r.t)}, ${fT(r.t)}${r.p?` · ${T('pul')} ${r.p}`:''}</p>${spark()}</section>
- ${week()}<section class="card"><h2>${T('recent')}</h2><ul class="log">${l.slice(0,3).map(row).join('')}</ul></section><button class="b" data-a="go" data-v="trends">${T('all')}</button>
+ ${week()}<section class="card"><h2>${T('recent')}</h2><ul class="log">${l.slice(0,3).map(row).join('')}</ul></section><div class="btns"><button class="b" data-a="go" data-v="trends">${T('all')}</button><button class="b" data-a="go" data-v="guide">${T('gB')}</button></div>${unsaved()>=14?`<section class="card"><h2>${T('backT')}</h2><p>${T('nudge')(unsaved())}</p><button class="b gray" data-a="backup">${T('backB')}</button></section>`:''}
  <p class="foot">${T('wel3')}</p>`},
 check(){const e=draft.id,f=(k,l,s,ph)=>`<div class="num"><label for="f${k}">${T(l)} <small>${T(s)}</small></label><div><button data-a="step" data-v="${k}-" aria-label="${T(l)}: ${T('less')}">${ic('minus')}</button><input id="f${k}" data-k="${k}" type="number" inputmode="numeric" placeholder="${ph}" value="${draft[k]}"><button data-a="step" data-v="${k}+" aria-label="${T(l)}: ${T('more')}">${ic('plus')}</button></div></div>`;
  return`<div class="top"><h1 tabindex="-1">${T(e?'edit':'enter')}</h1>${e?'':`<p class="sub">${T('enterSub')}</p>`}</div>
  <section class="card">${f('s','sys','sysS','--')}${f('d','dia','diaS','--')}${f('p','pul','pulS','--')}</section>
  <section class="card"><div class="num"><label for="ft">${T('when')}</label><input id="ft" data-k="t" type="datetime-local" value="${local(draft.t)}" style="margin-top:8px"></div></section>
+ <section class="card"><p class="fld" style="margin-top:0">${T('noteT')} <span class="note" style="font-weight:400">(${T('pulS')})</span></p><div class="tags">${TAGS.map(t=>`<button data-a="tag" data-v="${t}" aria-pressed="${!!draft.g?.includes(t)}">${T('t'+t)}${ic('ok')}</button>`).join('')}</div></section>
  <p class="err" id="err" role="alert"></p><div class="btns"><button class="b main" data-a="save">${T('save')}</button><button class="b" data-a="cancel">${T('cancel')}</button></div>${e?`<button class="link warn" data-a="del">${T('del')}</button>`:''}`},
 danger(){return`<section class="stop"><div><div class="big">${big(lastSaved.s,lastSaved.d)}</div><h1 tabindex="-1" style="margin-top:10px">${T('dT')}</h1></div><ol><li><b>${T('d1')}</b></li><li>${T('d2')}</li><li>${T('d3')}</li></ol><p>${T('dN')}</p><div class="btns"><button class="b main" data-a="type">${T('dB')}</button><button class="b" data-a="go" data-v="home">${T('dH')}</button></div></section>`},
+low(){return`<section class="stop low"><div><div class="big">${big(lastSaved.s,lastSaved.d)}</div><h1 tabindex="-1">${T('lT')}</h1></div><ol><li><b>${T('l1')}</b></li><li>${T('l2')}</li><li>${T('l3')}</li></ol><p>${T('dN')}</p><div class="btns"><button class="b main" data-a="type">${T('dB')}</button><button class="b" data-a="go" data-v="home">${T('dH')}</button></div></section>`},
+guide(){return`${back('home')}<div class="top"><h1 tabindex="-1">${T('gT')}</h1><p class="sub">${T('gS')}</p></div>${PIC.map((p,i)=>`<section class="card step">${p()}<div><h2>${i+1}. ${T('g'+(i+1))}</h2><p>${T('g'+(i+1)+'s')}</p></div></section>`).join('')}<p class="foot">${T('gF')}</p>${add('add')}`},
+setup(){return`<div class="top"><h1 tabindex="-1">${T('sT')}</h1><p class="sub">${T('sS')}</p></div><section class="card">${facts(pend)}</section><div class="btns"><button class="b main" data-a="setYes">${T('sY')}</button><button class="b" data-a="setNo">${T('sN')}</button></div>`},
+clinic(){return`${back('settings')}<div class="top noprint"><h1 tabindex="-1">${T('cT')}</h1><p class="sub">${T('cS')}</p></div>
+ <section class="card noprint"><h2>${T('goalT')}</h2>${goals(C,'c')}</section><section class="card noprint"><h2>${T('sRem')}</h2>${sched(C.rem,'c')}</section><section class="card noprint"><h2>${T('cLang')}</h2>${segs('clang',C.lang,[['en','English'],['es','Español']])}</section>
+ <section class="card poster" id="poster"></section><div class="btns noprint"><button class="b main" data-a="print">${T('cP')}</button><button class="b" data-a="clink">${T('cL')}</button></div>`},
 saved(){return`<section class="card done"><h1 tabindex="-1">${T('saved')}</h1><div class="big">${big(lastSaved.s,lastSaved.d)}</div>${chip(lastSaved)}</section>
  <section class="card done"><p>${T('second')}</p><div class="ring"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="82"/><circle id="ring" cx="95" cy="95" r="82"/></svg><div><b id="count"></b><span id="cl"></span></div></div></section><div class="btns">${add('secondBtn')}<button class="b" data-a="go" data-v="home">${T('finish')}</button></div>`},
 trends(){const z=sum(range);let tr='';const e=addDays(dayStart(Date.now()),1),m=addDays(e,-7),s=addDays(e,-14),a=D.r.filter(r=>r.t>=m&&r.t<e),b=D.r.filter(r=>r.t>=s&&r.t<m);
@@ -338,45 +420,50 @@ trends(){const z=sum(range);let tr='';const e=addDays(dayStart(Date.now()),1),m=
 doctor(){const z=sum(range),x=z.a.length?text(z,1300):null;let c='';if(x)try{c=qr(x.s)}catch(e){}
  return`<div class="top"><h1 tabindex="-1">${T('docT')}</h1><p class="sub">${T('docS')}</p></div>${ranges()}<section class="card">${c?`<div class="qr">${c}</div>`:`<p>${T('noData')}</p>`}${x?.cut?`<p class="sub">${T('qrCut')}</p>`:''}</section>
  ${x?`<div class="btns"><button class="b main" data-a="pdf">${T('pdf')}</button><button class="b" data-a="copy">${T('copy')}</button></div><details class="card"><summary>${T('see')}</summary><pre lang="en">${x.s}</pre></details>`:''}`},
-settings(){const m=D.rem,n=m.times.length,wd=[...Array(7)].map((_,i)=>{const d=new Date(2026,1,1+i);return[d.toLocaleDateString(loc(),{weekday:'narrow'}),d.toLocaleDateString(loc(),{weekday:'long'})]});
- return`<div class="top"><h1 tabindex="-1">${T('settings')}</h1></div>
- <section class="card"><h2>${T('rem')}</h2><p class="fld">${T('often')}</p>${segs('times',n,[0,1,2,3,4].map(k=>[k,k?k+'×':T('off')]))}
- ${n?`<p class="fld">${T('what')}</p><div class="two">${m.times.map((t,i)=>`<label for="t${i}">${T('remN')} ${i+1}<input id="t${i}" type="time" value="${t}" data-time="${i}"></label>`).join('')}</div>
- <p class="fld">${T('which')}</p><div class="days">${wd.map(([a,b],i)=>`<button data-a="day" data-v="${i}" aria-label="${b}" aria-pressed="${m.days.includes(i)}">${a}</button>`).join('')}</div>
- <button class="b main" style="margin-top:22px" data-a="cal">${T('cal')}</button><p class="sub">${T('calS')}</p>`:''}</section>
- <section class="card"><h2>${T('goalT')}</h2><div class="two"><label for="gs">${T('sys')}<input id="gs" type="number" inputmode="numeric" value="${D.gs}" data-set="gs"></label><label for="gd">${T('dia')}<input id="gd" type="number" inputmode="numeric" value="${D.gd}" data-set="gd"></label></div><p class="sub">${T('goalS')}</p></section>
+settings(){return`<div class="top"><h1 tabindex="-1">${T('settings')}</h1></div>
+ <section class="card"><h2>${T('rem')}</h2>${sched(D.rem,'')}${D.rem.times.length?`<p class="sub">${T('alarm')}</p>`:''}</section>
+ <section class="card"><h2>${T('goalT')}</h2>${goals(D,'')}<p class="sub">${T('goalS')}</p></section>
  <section class="card"><h2>${T('lang')}</h2>${segs('lang',D.lang,[['en','English'],['es','Español']])}</section>
- <section class="card" id="mine"><h2>${T('mine')}</h2><p>${T('privS')}</p>${!D.r.length?'':erasing?`<p class="warn" style="margin-top:18px;font-weight:600" role="alert">${T('eraseQ')(D.r.length)}</p><button class="b red" data-a="eraseYes">${T('eraseY')}</button><button class="b gray" data-a="eraseNo">${T('eraseN')}</button>`:`<button class="b gray warn" data-a="erase">${T('erase')}</button>`}</section>`}};
+ <section class="card"><h2>${T('backT')}</h2><p>${T('backS')}</p>${D.r.length?`<button class="b main" data-a="backup">${T('backB')}</button>`:''}${restBtn('gray')}</section>
+ <section class="card" id="mine"><h2>${T('mine')}</h2><p>${T('privS')}</p>${!D.r.length?'':erasing?`<p class="warn" style="margin-top:18px;font-weight:600" role="alert">${T('eraseQ')(D.r.length)}</p><button class="b red" data-a="eraseYes">${T('eraseY')}</button><button class="b gray" data-a="eraseNo">${T('eraseN')}</button>`:`<button class="b gray warn" data-a="erase">${T('erase')}</button>`}</section>
+ <button class="b" data-a="go" data-v="clinic">${T('cB')}</button>`}};
+/* The printed card is written in the patient's language */
+function poster(){const e=$('poster');if(!e)return;const l=D.lang;D.lang=C.lang;e.lang=C.lang;
+ e.innerHTML=`<h2 style="text-align:center">${T('pT')}</h2><div class="qr">${qr(setupURL(C))}</div><ol><li>${T('p1')}</li><li>${T('p2')}</li><li>${T('p3')}</li><li>${T('p4')}</li></ol><div style="margin-top:20px">${facts(C)}</div>`;D.lang=l}
 
 const ro=new ResizeObserver(()=>drawChart());
 let lastW=0;
 function drawChart(f){const c=$('chart');if(!c)return;const w=Math.round(c.clientWidth);if(!w||(!f&&w===lastW))return;lastW=w;c.innerHTML=chart(sum(range),w)}
 function render(){
- document.documentElement.lang=D.lang;$('main').className='';$('main').innerHTML=V[view]();
- const busy=['check','danger'].includes(view);$('nav').hidden=busy;$('nav').style.display=busy?'none':'';
- $('nav').innerHTML=['home','trends','doctor','settings'].map(k=>`<button data-a="go" data-v="${k}" ${k===view?'aria-current="page"':''}>${ic(k)}${T(k)}</button>`).join('');
+ document.documentElement.lang=D.lang;$('main').className='';$('main').innerHTML=V[view]();poster();
+ const busy=['check','danger','low','setup'].includes(view);$('nav').hidden=busy;$('nav').style.display=busy?'none':'';
+ $('nav').innerHTML=['home','trends','doctor','settings'].map(k=>`<button data-a="go" data-v="${k}" ${k===({guide:'home',clinic:'settings'}[view]||view)?'aria-current="page"':''}>${ic(k)}${T(k)}</button>`).join('');
  ro.disconnect();if($('chart')){ro.observe($('chart'));drawChart(1)}}
 function go(v){view=v;clearInterval(timer);$('toast').hidden=true;if(v!=='check')draft=null;erasing=false;if(v!=='trends')shown=60;render();$('main').className='in';scrollTo(0,0);document.querySelector('main h1')?.focus({preventScroll:true});
  if(v==='saved'){const end=Date.now()+6e4,f=()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));const c=$('count');if(c){c.textContent=left||'0';$('cl').textContent=left?T('secs'):T('ready');$('cl').style.maxWidth='120px';$('ring').style.strokeDashoffset=515*(1-left/60)}if(!left)clearInterval(timer)};f();timer=setInterval(f,500)}}
-let tt=0;function toast(m,undo){const e=$('toast');e.textContent=m;if(undo){const b=document.createElement('button');b.textContent=T('undo');b.onclick=()=>{undo();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?8000:3500)}
+let tt=0;function toast(m,undo,ms){const e=$('toast');e.textContent=m;if(undo){const b=document.createElement('button');b.textContent=T('undo');b.onclick=()=>{undo();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,ms||(undo?8000:3500))}
 
 const A={
 go:v=>go(v),type(){draft={t:Date.now(),s:'',d:'',p:''};go('check');$('fs').focus({preventScroll:true})},cancel(){go(draft?.id?'trends':'home')},
 more(){shown+=120;render()},
 erase(){erasing=true;render();$('mine').scrollIntoView({block:'center'})},eraseNo(){erasing=false;render()},
 eraseYes(){D.r=[];lastSaved=null;erasing=false;store();go('home');toast(T('erased'))},
-times(v){D.rem.times=[[],['07:30'],['07:30','19:30'],['07:30','13:00','19:30'],['07:30','12:00','17:00','21:00']][v];store();render()},
-day(v){const d=D.rem.days,k=+v;if(d.includes(k)&&d.length===1)return toast(T('oneDay'));D.rem.days=d.includes(k)?d.filter(x=>x!==k):[...d,k].sort();store();render()},
-cal(){const u=URL.createObjectURL(new Blob([ics()],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='blood-pressure-reminders.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast(T('calOk'))},
+...Object.fromEntries([['',()=>D],['c',()=>C]].flatMap(([p,o])=>[
+ [p+'times',v=>{o().rem.times=[[],['07:30'],['07:30','19:30'],['07:30','13:00','19:30'],['07:30','12:00','17:00','21:00']][v];store();render()}],
+ [p+'day',v=>{const d=o().rem.days,k=+v;if(d.includes(k)&&d.length===1)return toast(T('oneDay'));o().rem.days=d.includes(k)?d.filter(x=>x!==k):[...d,k].sort();store();render()}]])),
+clang(v){C.lang=v;render()},print(){window.print()},async clink(){try{await navigator.clipboard.writeText(setupURL(C));toast(T('copied'))}catch(e){toast(setupURL(C))}},
+setYes(){D.gs=pend.gs;D.gd=pend.gd;D.rem=pend.rem;D.su=pend.code;pend=null;store();go('home');toast(T('sOk'))},
+setNo(){D.su=pend.code;pend=null;store();go('home')},
+backup,tag(v){draft.g=draft.g?.includes(v)?draft.g.filter(t=>t!==v):[...(draft.g||[]),v];const b=document.querySelector(`[data-a=tag][data-v=${v}]`);b.setAttribute('aria-pressed',draft.g.includes(v))},
 edit(v){const r=D.r.find(r=>r.id===v);if(!r)return;draft={...r,p:r.p||''};go('check')},
 step(v){const k=v[0],n=$('f'+k),base={s:120,d:80,p:70}[k];n.value=draft[k]=n.value===''?base:+n.value+(v[1]==='+'?1:-1)},
-save(){const s=+draft.s,d=+draft.d,p=draft.p===''?0:+draft.p,int=Number.isInteger;
- const e=!int(s)||!int(d)||s<60||s>280||d<30||d>180||s<=d?'bad':p&&(!int(p)||p<30||p>220)?'badP':!draft.t||draft.t>Date.now()+6e4?'badT':'';
+save(){const s=+draft.s,d=+draft.d,p=draft.p===''?0:+draft.p,g=TAGS.filter(t=>draft.g?.includes(t));
+ const e=!okBP(s,d)?'bad':p&&!okPul(p)?'badP':!draft.t||draft.t>Date.now()+6e4?'badT':'';
  if(e){$('err').textContent=T(e);return}
- const old=D.r.find(r=>r.id===draft.id),r={id:draft.id||'r'+Date.now(),t:draft.t,s,d,p};
+ const old=D.r.find(r=>r.id===draft.id),r={id:draft.id||'r'+Date.now(),t:draft.t,s,d,p,...(g.length?{g}:{})};
  const before=D.r.some(q=>q.id!==r.id&&r.t-q.t>=0&&r.t-q.t<15*6e4);
  if(old)D.r=D.r.map(q=>q===old?r:q);else D.r.push(r);const kept=store();lastSaved=r;
- if(isDanger(r))go('danger');else if(old){go('trends');toast(T('saved'))}else if(before){go('home');toast(`${T('saved')}: ${s}/${d}`)}else go('saved');
+ if(isDanger(r))go('danger');else if(LOW_ON&&isLow(r))go('low');else if(old){go('trends');toast(T('saved'))}else if(before){go('home');toast(`${T('saved')}: ${s}/${d}`)}else go('saved');
  if(!kept)toast(T('full'))},
 del(){const r=D.r.find(q=>q.id===draft.id);D.r=D.r.filter(q=>q!==r);store();go('trends');toast(T('deleted'),()=>{D.r.push(r);store();render()})},
 range(v){range=+v;render()},lang(v){D.lang=v;store();render()},pdf:savePDF,
@@ -386,12 +473,17 @@ document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k||!draft)r
  // Move on once a number is complete, but only into an empty box
  const v=e.target.value,nx={s:'d',d:'p'}[k];if(nx&&e.inputType==='insertText'&&draft[nx]===''&&(v.length===3||k==='d'&&v.length===2&&v>='30'))$('f'+nx).focus()});
 document.addEventListener('change',e=>{const el=e.target;
- if('time'in el.dataset){if(el.value)D.rem.times[el.dataset.time]=el.value;else el.value=D.rem.times[el.dataset.time];store();return}
+ const O=el.dataset.p?C:D;if(el.id==='rest'){const f=el.files[0];el.value='';if(f)restore(f);return}
+ if('time'in el.dataset){if(el.value)O.rem.times[el.dataset.time]=el.value;else el.value=O.rem.times[el.dataset.time];store();poster();return}
  const k=el.dataset.set;if(!k)return;const v=el.value;
- if(k==='gs'&&+v>=90&&+v<=200||k==='gd'&&+v>=50&&+v<=120)D[k]=Math.round(+v);else el.value=D[k];store()});
+ if(k==='gs'&&+v>=90&&+v<=200||k==='gd'&&+v>=50&&+v<=120)O[k]=Math.round(+v);else el.value=O[k];store();poster()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='home')render()});
 
-render();
+function openSetup(){readSetup();if(pend){D.lang=pend.lang;store();go('setup');return true}}
+addEventListener('hashchange',openSetup);
+// iPhone home screen apps start with empty storage, so the icon must keep the clinic's link: skip the manifest, whose start page has no link
+if(location.hash.startsWith('#setup=')&&(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)))document.querySelector('link[rel=manifest]')?.remove();
+if(!openSetup())render();
 navigator.storage?.persist?.();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

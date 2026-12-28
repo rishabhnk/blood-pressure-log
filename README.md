@@ -4,8 +4,10 @@ A home blood pressure diary in English and Spanish that runs in a phone's browse
 
 - Readings stay in the browser on the phone. There are no accounts and no server that receives them. They can be erased in Settings.
 - Readings are typed in from the monitor.
-- Reminders: patients choose the times and days, then add them to the phone calendar as a file.
+- Patients choose how often to check. The Home screen shows when a reading is due. There are no alerts when the app is closed.
+- Backup and restore use a file the patient keeps.
+- Clinic staff can make a setup code (Settings) that carries a goal, schedule and language, never patient data.
 - "My doctor" makes a summary as a QR code, PDF or text.
-- The warning at 180/120 or above needs approval by a clinician before patient use.
+- The screen at 180/120 or above needs approval by a clinician before patient use. A low-reading screen (below 90/60) is written but switched off (`LOW_ON`) until approved.
 
 The whole app is `index.html`. Bundled: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) and [jsPDF](https://github.com/parallax/jsPDF) (both MIT; qrcode-generator is Copyright (c) 2009 Kazuhiko Arase), and the [Public Sans](https://github.com/uswds/public-sans) font (SIL OFL 1.1).
