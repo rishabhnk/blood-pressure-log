@@ -1,4 +1,4 @@
-# Blood pressure log
+# Nivela: blood pressure log
 
 A home blood pressure diary in English and Spanish that runs in a phone's browser. **This is a test version, not a medical device, and it is not monitored by anyone.**
 
