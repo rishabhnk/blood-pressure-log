@@ -218,7 +218,7 @@ const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));return true}cat
 store();
 const T=k=>W[D.lang][k];
 const sorted=()=>[...D.r].sort((a,b)=>b.t-a.t);
-const TAGS=['m','d','p'],LOW_S=90,LOW_D=60,LOW_ON=false; // LOW_ON: show patients the low-reading screen once the doctor approves its wording
+const TAGS=['m','d','p'],LOW_S=90,LOW_D=60,LOW_ON=true; // LOW_ON: show patients the low-reading screen
 const isLow=r=>!isDanger(r)&&(r.s<LOW_S||r.d<LOW_D);
 const okBP=(s,d)=>Number.isInteger(s)&&Number.isInteger(d)&&s>=60&&s<=280&&d>=30&&d<=180&&s>d;
 const okPul=p=>Number.isInteger(p)&&p>=30&&p<=220;
