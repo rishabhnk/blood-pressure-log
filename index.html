@@ -71,7 +71,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
 .row small{display:block;font-size:16px;color:var(--soft)}.row .hi{color:var(--hot);font-weight:600}
 .row svg{width:16px;height:16px;color:var(--soft)}
 nav{position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);box-shadow:0 -1px 0 var(--line);padding:4px 4px calc(6px + env(safe-area-inset-bottom))}
-nav button{background:none;border:0;padding:8px 2px 6px;min-height:62px;font-size:calc(14px*min(var(--z),1.15));line-height:1.2;color:var(--soft);font-weight:600}
+nav button{background:none;border:0;padding:8px 2px 6px;min-height:62px;font-size:calc(14px*clamp(.9,var(--z),1.15));line-height:1.2;color:var(--soft);font-weight:600}
 nav svg{display:block;width:27px;height:27px;margin:0 auto 4px}
 nav [aria-current]{color:var(--link)}
 .num{padding:16px 0}.num:first-child{padding-top:0}.num:last-child{padding-bottom:0}.num+.num{border-top:1px solid var(--line)}
@@ -80,7 +80,7 @@ nav [aria-current]{color:var(--link)}
 .num div{display:grid;grid-template-columns:56px 1fr 56px;gap:10px;align-items:center;margin-top:8px}
 .num button{border:0;border-radius:50%;width:56px;height:56px;background:var(--fill);display:grid;place-items:center;color:var(--link)}
 .num button svg{width:22px;height:22px}
-input{font:inherit;color:var(--ink);background:var(--fill);border:2px solid transparent;border-radius:14px;width:100%;min-height:54px;padding:8px 14px}
+input{font:inherit;font-size:max(1em,calc(16px/var(--z)));color:var(--ink);background:var(--fill);border:2px solid transparent;border-radius:14px;width:100%;min-height:54px;padding:8px 14px}
 input:focus{outline:0;border-color:var(--pri);background:var(--card)}
 input[type=number]{font-weight:600;font-size:28px;text-align:center;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
 .num input[type=number]{padding:4px;font-size:min(46px,calc(13*var(--w)));font-weight:700;letter-spacing:-.04em;height:74px;line-height:1}
@@ -133,7 +133,19 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;letter-spacing:0;
 .poster ol{margin:18px 0 0;padding-left:26px;display:grid;gap:8px}
 @media print{main{zoom:1}body{background:#fff;color:#000}nav,#toast,.noprint{display:none!important}.poster{padding:0;background:#fff;color:#000}.poster .qr{max-width:360px}main{padding:0}}
 .xl .row{grid-template-columns:minmax(0,1fr) 16px;gap:2px 12px}.xl .row b{grid-area:2/1}.xl .row svg{grid-area:1/2/3/3}
-.xl .two,.xl .pair{grid-template-columns:minmax(0,1fr)}.xl .num div{grid-template-columns:46px 1fr 46px;gap:6px}.xl .num button{width:46px;height:46px}.xl .num input[type=number]{height:62px}.xl .hero .big{font-size:calc(20*var(--w))}.xl .seg button{font-size:16px;line-height:1.15;padding:6px 2px}
+.xl .two,.xl .pair{grid-template-columns:minmax(0,1fr)}.xl .num label{flex-wrap:wrap}.xl .num div{grid-template-columns:1fr 1fr;gap:8px}.xl .num button{width:100%;height:48px;border-radius:99px}.xl .num div input{grid-area:1/1/2/3;font-size:44px}.xl .hero .big{font-size:calc(20*var(--w))}.xl .seg button{font-size:16px;line-height:1.15;padding:6px 2px}
+textarea{font:inherit;font-size:max(1em,calc(16px/var(--z)));color:var(--ink);background:var(--fill);border:2px solid transparent;border-radius:16px;width:100%;min-height:104px;padding:12px 16px;resize:vertical;display:block}textarea:focus{outline:0;border-color:var(--pri);background:var(--card)}
+.wlab{display:block;font-weight:600;margin:20px 0 8px}.said{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;color:var(--ink)!important}
+.size{display:grid;gap:10px}.size .see{height:calc(92px/var(--z));display:grid;place-items:center;text-align:center;overflow:hidden;color:var(--ink);font-weight:700;letter-spacing:-.04em;font-size:calc(44px*var(--p)/var(--z));line-height:1}
+.size .ctl{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center}.size button{width:48px;height:48px;border:0;border-radius:50%;background:var(--fill);color:var(--link);font-weight:700;font-size:16px;padding:0}.size button:last-child{font-size:27px}
+.size output{text-align:center;font-weight:600;font-size:17px;color:var(--soft)}
+.xl .size .ctl{grid-template-columns:48px 48px;justify-content:space-between}.xl .size .ctl input{grid-area:1/1/2/3}
+input[type=range]{appearance:none;-webkit-appearance:none;background:none;padding:0;border:0;min-height:48px;touch-action:pan-y;cursor:pointer}input[type=range]:focus{background:none}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--pri) var(--at),light-dark(#d5d5db,#48484a) var(--at))}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--pri) var(--at),light-dark(#d5d5db,#48484a) var(--at))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 3px #0005,0 4px 12px #0003}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 3px #0005,0 4px 12px #0003}
+input[type=range]:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 .brand{display:flex;align-items:center;justify-content:center;gap:9px;font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--soft);margin:-14px 0 14px}.brand svg{width:28px;height:28px;border-radius:7px;flex:none}
 .brand.lg{font-size:30px;color:var(--ink);margin:0 0 6px;gap:12px}.brand.lg svg{width:48px;height:48px;border-radius:12px}
 .slides{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;overscroll-behavior-x:contain}.slides::-webkit-scrollbar{display:none}
@@ -145,7 +157,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;letter-spacing:0;
 .in .ln,.draw .ln{animation:draw 1.1s cubic-bezier(.4,0,.2,1)}.in .dt,.draw .dt{animation:show .35s .8s backwards}
 .in .new .on{animation:fill 1s .3s cubic-bezier(.4,0,.2,1) backwards}.in .new .ck{animation:draw .4s 1.2s backwards}.in .new svg{animation:pop .5s 1.1s}
 .in .tick{animation:pop .5s}.tick{width:64px;height:64px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center}.tick svg{width:34px;height:34px}.in .tick path{animation:draw .5s .2s backwards}
-@media(max-width:350px){main{padding-inline:12px}.slides{margin-inline:-12px}.slide{padding-inline:12px}nav button{font-size:calc(13px*min(var(--z),1.15));letter-spacing:-.03em}.pair .card{padding:16px 12px}.pair .big{font-size:25px}}
+@media(max-width:350px){main{padding-inline:12px}.slides{margin-inline:-12px}.slide{padding-inline:12px}nav button{font-size:calc(13px*clamp(.9,var(--z),1.15));letter-spacing:-.03em}.pair .card{padding:16px 12px}.pair .big{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -158,7 +170,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;letter-spacing:0;
 {
 /* ---------- Words. The two "danger" blocks need clinic approval before real use. ---------- */
 const W={
-en:{lowW:'Low',iT1:'Your blood pressure, made simple',i1:'Write down your readings at home and see how you are doing.',iT2:'Easy to show your doctor',i2:'Your doctor scans a code or gets a PDF. No more paper lists.',iT3:'Make it easy to read',i3:'Choose the size you like. You can change it later in Settings.',iT4:'Private, and yours',i4:'Your readings stay on this phone. No account and no name needed.',iN:'Next',iS:'Skip',iG:'Get started',iA:'See the introduction again',size:'Text and button size',z1:'Normal',z2:'Large',z3:'Extra large',tag:'Blood pressure log',rem:'When to check',setRem:'Set my schedule',alarm:'The Home screen shows when a reading is due. The app cannot alert you when it is closed, so set an alarm on your phone for these times.',backT:'Back up your readings',backS:'Save a copy in case you lose or change your phone. Keep the file private. It holds your readings.',backB:'Save a backup',restB:'Restore from a backup',backOk:'Backup saved. Keep it somewhere safe.',restOk:n=>n?`${n} ${n===1?'reading':'readings'} restored`:'Those readings are already here',restBad:'That file is not a backup from this app.',nudge:n=>`You have ${n} new readings that are not backed up.`,
+en:{wL:'Or type a note',wS:'Your doctor sees this only when you share your summary. Please do not type your name.',lowW:'Low',iT1:'Your blood pressure, made simple',i1:'Write down your readings at home and see how you are doing.',iT2:'Easy to show your doctor',i2:'Your doctor scans a code or gets a PDF. No more paper lists.',iT3:'Make it easy to read',i3:'Choose the size you like. You can change it later in Settings.',iT4:'Private, and yours',i4:'Your readings stay on this phone. No account and no name needed.',iN:'Next',iS:'Skip',iG:'Get started',iA:'See the introduction again',size:'Text and button size',z1:'Normal',zS:'Smaller',zB:'Larger',tag:'Blood pressure log',rem:'When to check',setRem:'Set my schedule',alarm:'The Home screen shows when a reading is due. The app cannot alert you when it is closed, so set an alarm on your phone for these times.',backT:'Back up your readings',backS:'Save a copy in case you lose or change your phone. Keep the file private. It holds your readings.',backB:'Save a backup',restB:'Restore from a backup',backOk:'Backup saved. Keep it somewhere safe.',restOk:n=>n?`${n} ${n===1?'reading':'readings'} restored`:'Those readings are already here',restBad:'That file is not a backup from this app.',nudge:n=>`You have ${n} new readings that are not backed up.`,
  gT:'How to measure',gS:'Small things can change your numbers. Follow these steps each time.',gB:'How to measure correctly',back:'Back',
  g1:'30 minutes before',g1s:'No coffee, smoking or exercise. Use the bathroom before you start.',g2:'Sit quietly for 5 minutes',g2s:'Rest your back against the chair. Keep both feet flat on the floor and do not cross your legs.',g3:'Cuff on bare skin, at heart level',g3s:'Put the cuff on your bare upper arm, just above the bend of your elbow. Rest your arm on a table. A cuff that is too small or too big can give wrong numbers, so ask your clinic to check the size.',g4:'Stay still and do not talk',g4s:'Keep quiet while the monitor is working. Put your phone down.',g5:'Take two readings',g5s:'Wait one minute between them. Write down both.',gF:'If your doctor gave you different instructions, follow those.',
  lT:'This reading is low',l1:'Call 911 now if you faint, feel confused, have chest pain or trouble breathing, or your skin is cold and clammy.',l2:'If you feel dizzy or weak, sit or lie down. Then call your doctor’s office today.',l3:'If you feel fine, rest for a few minutes and check again.',
@@ -187,7 +199,7 @@ en:{lowW:'Low',iT1:'Your blood pressure, made simple',i1:'Write down your readin
  docT:'Show this to your doctor',docS:'Your doctor can scan this code. It works without a phone number or your name.',pdf:'Save as a PDF',copy:'Copy as text',copied:'Copied',see:'What the code says',pdfNo:'The PDF could not be saved here. You can copy the text instead.',qrCut:'Only the most recent days fit in the code. The PDF has everything.',noData:'No readings in these days.',
  lang:'Language',
  goalT:'Blood pressure goal',goalS:'Ask your doctor what your goal should be.'},
-es:{lowW:'Baja',iT1:'Su presión arterial, más fácil',i1:'Anote sus mediciones en casa y vea cómo va.',iT2:'Fácil de mostrar a su doctor',i2:'Su doctor escanea un código o recibe un PDF. Sin listas de papel.',iT3:'Que sea fácil de leer',i3:'Elija el tamaño que le guste. Puede cambiarlo después en Ajustes.',iT4:'Privado y suyo',i4:'Sus mediciones se quedan en este teléfono. No necesita cuenta ni dar su nombre.',iN:'Siguiente',iS:'Saltar',iG:'Comenzar',iA:'Ver la introducción otra vez',size:'Tamaño de letra y botones',z1:'Normal',z2:'Grande',z3:'Muy grande',tag:'Registro de presión arterial',rem:'Cuándo medirse',setRem:'Elegir mi horario',alarm:'La pantalla de inicio muestra cuándo le toca medirse. La aplicación no puede avisarle cuando está cerrada, así que ponga una alarma en su teléfono a estas horas.',backT:'Guarde una copia de sus mediciones',backS:'Guarde una copia por si pierde o cambia su teléfono. Mantenga el archivo privado. Contiene sus mediciones.',backB:'Guardar una copia',restB:'Recuperar de una copia',backOk:'Copia guardada. Consérvela en un lugar seguro.',restOk:n=>n?`${n} ${n===1?'medición recuperada':'mediciones recuperadas'}`:'Esas mediciones ya están aquí',restBad:'Ese archivo no es una copia de esta aplicación.',nudge:n=>`Tiene ${n} mediciones nuevas sin copia.`,
+es:{wL:'O escriba una nota',wS:'Su doctor la ve solo cuando usted comparte su resumen. Por favor no escriba su nombre.',lowW:'Baja',iT1:'Su presión arterial, más fácil',i1:'Anote sus mediciones en casa y vea cómo va.',iT2:'Fácil de mostrar a su doctor',i2:'Su doctor escanea un código o recibe un PDF. Sin listas de papel.',iT3:'Que sea fácil de leer',i3:'Elija el tamaño que le guste. Puede cambiarlo después en Ajustes.',iT4:'Privado y suyo',i4:'Sus mediciones se quedan en este teléfono. No necesita cuenta ni dar su nombre.',iN:'Siguiente',iS:'Saltar',iG:'Comenzar',iA:'Ver la introducción otra vez',size:'Tamaño de letra y botones',z1:'Normal',zS:'Más pequeño',zB:'Más grande',tag:'Registro de presión arterial',rem:'Cuándo medirse',setRem:'Elegir mi horario',alarm:'La pantalla de inicio muestra cuándo le toca medirse. La aplicación no puede avisarle cuando está cerrada, así que ponga una alarma en su teléfono a estas horas.',backT:'Guarde una copia de sus mediciones',backS:'Guarde una copia por si pierde o cambia su teléfono. Mantenga el archivo privado. Contiene sus mediciones.',backB:'Guardar una copia',restB:'Recuperar de una copia',backOk:'Copia guardada. Consérvela en un lugar seguro.',restOk:n=>n?`${n} ${n===1?'medición recuperada':'mediciones recuperadas'}`:'Esas mediciones ya están aquí',restBad:'Ese archivo no es una copia de esta aplicación.',nudge:n=>`Tiene ${n} mediciones nuevas sin copia.`,
  gT:'Cómo medirse',gS:'Las cosas pequeñas pueden cambiar sus números. Siga estos pasos cada vez.',gB:'Cómo medirse correctamente',back:'Atrás',
  g1:'30 minutos antes',g1s:'No tome café, no fume y no haga ejercicio. Vaya al baño antes de empezar.',g2:'Siéntese tranquilo 5 minutos',g2s:'Apoye la espalda en la silla. Ponga los dos pies planos en el piso y no cruce las piernas.',g3:'Brazalete sobre la piel, a la altura del corazón',g3s:'Ponga el brazalete en la parte de arriba del brazo, sin ropa, justo arriba del doblez del codo. Apoye el brazo en una mesa. Un brazalete muy chico o muy grande puede dar números equivocados. Pida a su clínica que revise el tamaño.',g4:'No se mueva ni hable',g4s:'Guarde silencio mientras el monitor funciona. Deje el teléfono a un lado.',g5:'Mídase dos veces',g5s:'Espere un minuto entre las dos. Anote las dos.',gF:'Si su doctor le dio otras instrucciones, siga esas.',
  lT:'Esta medición es baja',l1:'Llame al 911 ahora si se desmaya, se siente confundido, tiene dolor de pecho o dificultad para respirar, o tiene la piel fría y húmeda.',l2:'Si se siente mareado o débil, siéntese o acuéstese. Después llame hoy al consultorio de su doctor.',l3:'Si se siente bien, descanse unos minutos y mida otra vez.',
@@ -228,10 +240,15 @@ try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.r)){
  // Version 1 kept two times as am and pm, and shipped made-up readings marked x
  if(!o.rem&&o.am&&o.pm)o.rem={times:[o.am,o.pm],days:[0,1,2,3,4,5,6]};
  delete o.am;delete o.pm;delete o.sample;D={...D,...o,r:o.r.filter(r=>!r.x)}}}catch(e){}
+// Sizes were first saved as 1, 2 or 3; now they are a percentage
+const normZ=v=>({1:100,2:115,3:130})[v]||(Number.isInteger(v)&&v>=80&&v<=150?v:100);
+D.z=normZ(D.z);
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch(e){return false}};
 store();
 const T=k=>W[D.lang][k];
 const sorted=()=>[...D.r].sort((a,b)=>b.t-a.t);
+const NOTE=200,clean=v=>typeof v==='string'?[...v.replace(/\s+/g,' ').trim()].slice(0,NOTE).join('').trim():'';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const TAGS=['m','d','p'],LOW_S=90,LOW_D=60,LOW_ON=true; // LOW_ON: show patients the low-reading screen
 const isLow=r=>!isDanger(r)&&(r.s<LOW_S||r.d<LOW_D);
 const okBP=(s,d)=>Number.isInteger(s)&&Number.isInteger(d)&&s>=60&&s<=280&&d>=30&&d<=180&&s>d;
@@ -265,10 +282,14 @@ function text(z,cap=1e9){
   `Average ${z.avg} (${z.a.length} readings, ${z.days} of ${z.span} days)`,`AM average ${bp(z.am)} (n=${z.am.length}); PM average ${bp(z.pm)} (n=${z.pm.length})`,
   `Range: SBP ${z.rs}, DBP ${z.rd}. Average pulse ${z.pulse}`,`At or above ${D.gs}/${D.gd}: ${z.over} of ${z.a.length} (${pct(z)}%)`,`At or above ${HIGH_S}/${HIGH_D}: ${z.danger}. Below ${LOW_S}/${LOW_D}: ${z.low}`,...(z.tag.some(Boolean)?[`Patient notes: missed medicine (m) ${z.tag[0]}, dizzy (d) ${z.tag[1]}, in pain (p) ${z.tag[2]}`]:[])];
  const by=new Map;z.a.forEach(r=>{const k=dayStart(r.t);by.has(k)||by.set(k,[[],[]]);by.get(k)[isAM(r)?0:1].push(`${r.s}/${r.d}${r.g?.length?` (${r.g.join('')})`:''}`)});
+ // The code holds limited text: newest notes first, shortened to fit. The PDF and the copied text have them in full.
+ const size=v=>new TextEncoder().encode(v).length,small=cap<1e9,said=[];let room=small?420:1e9;
+ for(const q of z.a.filter(q=>q.w).reverse()){const c=[...q.w],l=`${md(q.t)} ${isAM(q)?'AM':'PM'}: `+(small&&c.length>90?c.slice(0,87).join('')+'...':q.w);if((room-=size(l)+1)<0){said.push('More notes are in the PDF.');break}said.push(l)}
+ if(said.length)said.unshift('Notes typed by the patient:');
  let rows=[...by].map(([k,[a,p]])=>md(k)+(a.length?' AM '+a.join(', '):'')+(p.length?' PM '+p.join(', '):'')),cut=false;
- while(rows.length>1&&[...head,...rows].join('\n').length>cap){rows.shift();cut=true}
- return{s:[...head,...(cut?['Most recent days only:']:[]),...rows,'Measured at home and entered by the patient.'].join('\n'),cut}}
-function qr(s){const q=qrcode(0,'L');q.addData(s,'Byte');q.make();return q.createSvgTag({cellSize:4,margin:16,scalable:true})}
+ while(rows.length>1&&size([...head,...said,...rows].join('\n'))>cap){rows.shift();cut=true}
+ return{s:[...head,...said,...(cut?['Most recent days only:']:[]),...rows,'Measured at home and entered by the patient.'].join('\n'),cut}}
+function qr(s){qrcode.stringToBytes=v=>[...new TextEncoder().encode(v)];const q=qrcode(0,'L');q.addData(s,'Byte');q.make();return q.createSvgTag({cellSize:4,margin:16,scalable:true})}
 
 /* ---------- Chart ---------- */
 function geo(z,w,h,l,r,t,b){
@@ -299,6 +320,8 @@ async function savePDF(){
  [['AM average',bp(z.am)],['PM average',bp(z.pm)],[`At or above ${D.gs}/${D.gd}`,`${pct(z)}%`],['Average pulse',z.pulse]].forEach(([k,v],i)=>{const x=M+178+i*86;t(v,x,y+44,17,1);t(k,x,y+65,8.5,0,0,SOFT)});
  y+=84;t(`Range: SBP ${z.rs}, DBP ${z.rd}     Days with a reading: ${z.days} of ${z.span}     At or above ${HIGH_S}/${HIGH_D}: ${z.danger}     Below ${LOW_S}/${LOW_D}: ${z.low}`,M,y+=18,9.5);
  if(z.tag.some(Boolean))t(`Patient notes: missed medicine (m) ${z.tag[0]}     dizzy (d) ${z.tag[1]}     in pain (p) ${z.tag[2]}`,M,y+=14,9.5);
+ const typed=z.a.filter(r=>r.w).reverse(),notes=typed.length>0||z.tag.some(Boolean);
+ if(typed.length)t(`Typed notes: ${typed.length}, marked + below and listed in full on the last page`,M,y+=14,9.5,1);
  y+=12;const H=190,g=geo(z,WD-2*M,H,36,66,30,24),X=v=>M+g.x(v),Y=v=>y+g.y(v);box(y,H);
  const CS=[['s',BLUE,'Systolic'],['d',[137,68,171],'Diastolic']];CS.forEach(([,c,n],i)=>{o.setFillColor(...c);o.circle(M+20+i*68,y+15,3,'F');t(n,M+27+i*68,y+18,9,1,0,c)});
  o.setLineWidth(.5);for(let v=g.lo;v<=g.hi;v+=20){o.setDrawColor(222,222,227);o.line(M+36,Y(v),WD-M-66,Y(v));t(v,M+30,Y(v)+3,8,0,'right',SOFT)}
@@ -306,10 +329,15 @@ async function savePDF(){
  for(const[k,c]of CS){o.setDrawColor(...c);o.setFillColor(...c);o.setLineWidth(1.8);z.a.forEach((r,i)=>{const p=z.a[i-1];if(p)o.line(X(p.t),Y(p[k]),X(r.t),Y(r[k]));o.circle(X(r.t),Y(r[k]),2,'F')})}
  const step=Math.max(1,Math.ceil(z.span/7));for(let i=0;i<z.span;i+=step)t(md(addDays(z.start,i)),X(addDays(z.start,i)),y+H-9,8,0,0,SOFT);
  y+=H+22;const top0=y;let col=0;const rule=(x,yy)=>{o.setDrawColor(227,227,232);o.setLineWidth(.4);o.line(x,yy,x+164,yy)};
- const head=()=>{const x=M+col*176;t('Date and time',x,y,8.5,1,0,SOFT);t('BP',x+84,y,8.5,1,0,SOFT);t('Pulse',x+122,y,8.5,1,0,SOFT);if(z.tag.some(Boolean))t('Note',x+147,y,8.5,1,0,SOFT);rule(x,y+4);y+=14};head();
+ const head=()=>{const x=M+col*176;t('Date and time',x,y,8.5,1,0,SOFT);t('BP',x+84,y,8.5,1,0,SOFT);t('Pulse',x+122,y,8.5,1,0,SOFT);if(notes)t('Note',x+147,y,8.5,1,0,SOFT);rule(x,y+4);y+=14};head();
  for(const r of[...z.a].reverse()){if(y>735){col++;y=o.getNumberOfPages()>1?56:top0;if(col>2){o.addPage();col=0;y=56}head()}
-  const x=M+col*176;t(`${md(r.t)} ${new Date(r.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/\s/g,' ')}`,x,y,9);t(`${r.s}/${r.d}`+(over(r)?' *':''),x+84,y,9,1,0,over(r)?HOT:INK);t(r.p||'-',x+122,y,9);if(r.g?.length)t(r.g.join(''),x+147,y,9);rule(x,y+3.5);y+=14}
+  const x=M+col*176;t(`${md(r.t)} ${new Date(r.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/\s/g,' ')}`,x,y,9);t(`${r.s}/${r.d}`+(over(r)?' *':''),x+84,y,9,1,0,over(r)?HOT:INK);t(r.p||'-',x+122,y,9);if(r.g?.length||r.w)t((r.g||[]).join('')+(r.w?'+':''),x+147,y,9);rule(x,y+3.5);y+=14}
  t(`* At or above goal of ${D.gs}/${D.gd}. Measured at home and entered by the patient. Not monitored in real time.`,M,764,8,0,0,SOFT);
+ if(typed.length){o.addPage();y=64;t('Notes typed by the patient',M,y,18,1);y+=26;
+  // The built-in PDF font has Latin letters only, so other symbols such as emoji are left out
+  for(const r of typed){const v=r.w.replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[^\x20-\x7e\xa1-\xff]/g,'').trim()||'(symbols only)';
+   o.setFont('helvetica','normal');o.setFontSize(11);const L=o.splitTextToSize(v,WD-2*M-150);if(y+L.length*15>740){o.addPage();y=64}
+   t(`${md(r.t)} ${new Date(r.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/\s/g,' ')}`,M,y,10,0,0,SOFT);t(`${r.s}/${r.d}`,M+92,y,10,1);L.forEach((l,i)=>t(l,M+150,y+i*15,11));y+=L.length*15+5;rule(M,y);o.line(M,y,WD-M,y);y+=17}}
  const name=`blood-pressure-${local(Date.now()).slice(0,10)}.pdf`;
  try{const f=new File([o.output('blob')],name,{type:'application/pdf'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}}
@@ -317,7 +345,7 @@ async function savePDF(){
 
 /* ---------- Backup file: everything in it is checked again before it is used ---------- */
 async function backup(){
- const data=JSON.stringify({app:'bp-log',v:1,saved:new Date().toISOString(),readings:D.r,rem:D.rem,gs:D.gs,gd:D.gd,lang:D.lang,z:D.z||1}),name=`blood-pressure-backup-${local(Date.now()).slice(0,10)}.json`,f=new File([data],name,{type:'application/json'});
+ const data=JSON.stringify({app:'bp-log',v:1,saved:new Date().toISOString(),readings:D.r,rem:D.rem,gs:D.gs,gd:D.gd,lang:D.lang,z:D.z}),name=`blood-pressure-backup-${local(Date.now()).slice(0,10)}.json`,f=new File([data],name,{type:'application/json'});
  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return;saveFile(f,name)}}else saveFile(f,name);
  D.bk=Date.now();store();render();toast(T('backOk'))}
 function saveFile(b,name){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
@@ -325,8 +353,8 @@ async function restore(file){
  let o;try{if(file.size>5e6)throw 0;o=JSON.parse(await file.text());if(o.app!=='bp-log'||!Array.isArray(o.readings))throw 0}catch(e){return toast(T('restBad'))}
  const key=r=>`${Math.floor(r.t/6e4)}|${r.s}|${r.d}`,have=new Set(D.r.map(key)),fresh=!D.r.length;let n=0;
  for(const q of o.readings){if(!q||!Number.isFinite(q.t)||q.t<9e11||q.t>Date.now()+6e4||!okBP(q.s,q.d)||have.has(key(q)))continue;
-  const g=Array.isArray(q.g)?TAGS.filter(t=>q.g.includes(t)):[];have.add(key(q));D.r.push({id:`b${Date.now()}n${n++}`,t:q.t,s:q.s,d:q.d,p:okPul(q.p)?q.p:0,...(g.length?{g}:{})})}
- if(fresh&&n){if(okRem(o.rem))D.rem={times:o.rem.times,days:o.rem.days};if(okGoal(o.gs,o.gd)){D.gs=o.gs;D.gd=o.gd}if(W[o.lang])D.lang=o.lang;if([1,2,3].includes(o.z))D.z=o.z;D.in=1;D.bk=Date.now()}
+  const g=Array.isArray(q.g)?TAGS.filter(t=>q.g.includes(t)):[];have.add(key(q));D.r.push({id:`b${Date.now()}n${n++}`,t:q.t,s:q.s,d:q.d,p:okPul(q.p)?q.p:0,...(g.length?{g}:{}),...(clean(q.w)?{w:clean(q.w)}:{})})}
+ if(fresh&&n){if(okRem(o.rem))D.rem={times:o.rem.times,days:o.rem.days};if(okGoal(o.gs,o.gd)){D.gs=o.gs;D.gd=o.gd}if(W[o.lang])D.lang=o.lang;if(o.z)D.z=normZ(o.z);D.in=1;D.bk=Date.now()}
  const kept=store();go('home');toast(kept?T('restOk')(n):T('full'))}
 const unsaved=()=>D.r.filter(r=>(+String(r.id).replace(/^r(\d+).*/,'$1')||0)>(D.bk||0)).length;
 
@@ -368,7 +396,7 @@ const big=(s,d)=>d===undefined?s:`<span${d>=100?' class="six"':''}>${s}<i>/</i>$
 const avgBig=a=>big(...bp(a).split('/'));
 const mark=r=>isDanger(r)||over(r)&&!isLow(r)?'above':isLow(r)?'lowW':'within';
 const chip=r=>`<span class="chip ${mark(r)==='within'?'':'hi'}">${T(mark(r))}</span>`;
-const row=r=>`<li><button class="row" data-a="edit" data-v="${r.id}" aria-label="${T('change')} ${r.s}/${r.d}, ${fD(r.t)} ${fT(r.t)}"><span>${fD(r.t)}<small>${fT(r.t)}${mark(r)==='within'?'':` · <span class="hi">${T(mark(r))}</span>`}${(r.g||[]).filter(t=>TAGS.includes(t)).map(t=>' · '+T('n'+t)).join('')}</small></span><b>${r.s}/${r.d}</b>${ic('chev')}</button></li>`;
+const row=r=>`<li><button class="row" data-a="edit" data-v="${r.id}" aria-label="${T('change')} ${r.s}/${r.d}, ${fD(r.t)} ${fT(r.t)}"><span>${fD(r.t)}<small>${fT(r.t)}${mark(r)==='within'?'':` · <span class="hi">${T(mark(r))}</span>`}${(r.g||[]).filter(t=>TAGS.includes(t)).map(t=>' · '+T('n'+t)).join('')}</small>${r.w?`<small class="said">“${esc(r.w)}”</small>`:''}</span><b>${r.s}/${r.d}</b>${ic('chev')}</button></li>`;
 const MARK='<svg viewBox="0 0 512 512" aria-hidden="true"><path d="M0 0h512v512H0z" fill="#0b63d8"/><path d="M96 344H176V168L336 344V168H416" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><circle cx="416" cy="168" r="40" fill="#ff8a65"/></svg>';
 const brand=c=>`<div class="brand ${c||''}">${MARK}<span>Nivela</span></div>`;
 const phone=(x,y,q)=>`<rect x="${x}" y="${y}" width="104" height="186" rx="19" fill="#1d1d1f" stroke="#6b7c8f" stroke-width="2"/><rect x="${x+6}" y="${y+6}" width="92" height="174" rx="14" fill="#fff"/>${q}`;
@@ -378,7 +406,13 @@ const INTRO=[
  ()=>pic(phone(44,18,`<g transform="translate(62 50) scale(2.95)" fill="#1d1d1f"><path d="M0 0h7v7H0zM16 0h7v7h-7zM0 16h7v7H0z"/><path d="M1.5 1.5h4v4h-4zM17.5 1.5h4v4h-4zM1.5 17.5h4v4h-4z" fill="#fff"/><path d="M2.5 2.5h2v2h-2zM18.5 2.5h2v2h-2zM2.5 18.5h2v2h-2zM9 0h2v4H9zM12 3h2v5h-2zM9 6h2v3H9zM0 9h4v2H0zM6 10h6v2H6zM14 10h3v3h-3zM19 9h4v2h-4zM9 14h3v3H9zM14 15h3v2h-3zM18 14h2v5h-2zM21 17h2v6h-2zM9 19h2v4H9zM13 19h4v2h-4z"/></g><rect x="66" y="140" width="60" height="9" rx="4" fill="#0071e3"/><rect x="74" y="156" width="44" height="7" rx="3" fill="#c9d3de"/>`)+`<path d="M162 111h34m-11-11 12 11-12 11" fill="none" stroke="#0071e3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 220v-32q2-34 34-36h20q32 2 34 36v32z" fill="#fff"/><path d="M238 152l12 26 12-26z" fill="#7fb4ea"/><path d="M241 134h18v20q-9 8-18 0z" fill="${SK2}"/><circle cx="250" cy="108" r="29" fill="${SK}"/><path d="M221 106q-3-34 29-34t29 34q-9-3-13-13-18 8-34 2-6 4-11 11z" fill="#3a2c26"/><circle cx="240" cy="110" r="2.6" fill="#1d1d1f"/><circle cx="260" cy="110" r="2.6" fill="#1d1d1f"/><path d="M242 122q8 6 16 0" fill="none" stroke="#7a4b35" stroke-width="2.6" stroke-linecap="round"/><path d="M228 156q-4 30 10 34m34-34q4 20-2 30" fill="none" stroke="#4f6072" stroke-width="4" stroke-linecap="round"/><circle cx="269" cy="191" r="6" fill="#4f6072"/>`),
  ()=>pic(`<g font-weight="700" fill="#0071e3" text-anchor="middle"><text x="66" y="150" font-size="44" opacity=".5">A</text><text x="138" y="150" font-size="78" opacity=".75">A</text><text x="236" y="150" font-size="124">A</text></g><path d="M46 178h226" stroke="#9db4cc" stroke-width="5" stroke-linecap="round"/><circle cx="236" cy="178" r="13" fill="#fff" stroke="#0071e3" stroke-width="5"/>`),
  ()=>pic(phone(108,18,`<path d="M160 150C126 126 120 110 120 98a20 20 0 0 1 40-6 20 20 0 0 1 40 6c0 12-6 28-40 52z" fill="#0071e3"/><rect x="143" y="104" width="34" height="26" rx="6" fill="#fff"/><path d="M150 104v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#fff" stroke-width="5"/><circle cx="160" cy="117" r="3.6" fill="#0071e3"/>`))];
-const sizes=()=>segs('size',D.z||1,[1,2,3].map(i=>[i,T('z'+i)]));
+const ZMIN=80,ZMAX=150,zAt=v=>(v-ZMIN)/(ZMAX-ZMIN)*100+'%',zName=v=>v===100?T('z1'):v+'%';
+const sizes=()=>`<div class="size" style="--p:${D.z/100};--at:${zAt(D.z)}"><div class="see" aria-hidden="true">120/80</div><div class="ctl"><button data-a="size" data-v="-10" aria-label="${T('zS')}">A</button><input id="zoom" type="range" min="${ZMIN}" max="${ZMAX}" step="5" value="${D.z}" aria-label="${T('size')}" aria-valuetext="${zName(D.z)}"><button data-a="size" data-v="10" aria-label="${T('zB')}">A</button></div><output for="zoom">${zName(D.z)}</output></div>`;
+/* The preview follows the finger; the whole screen changes on release, so the slider never moves away mid-drag */
+function sizeSee(v){const e=document.querySelector('.size');e.style.setProperty('--p',v/100);e.style.setProperty('--at',zAt(v));e.querySelector('output').textContent=zName(v);$('zoom').setAttribute('aria-valuetext',zName(v))}
+function sizeSet(v){const e=document.querySelector('.size .ctl'),y=e.getBoundingClientRect().top;D.z=v;$('zoom').value=v;sizeSee(v);const kept=store();fitSize();if(view==='intro')$('slides').scrollLeft=slideX(si);scrollBy(0,e.getBoundingClientRect().top-y);if(!kept)toast(T('full'))}
+function fitSize(){const H=document.documentElement;H.style.setProperty('--z',D.z/100);H.className=innerWidth/(D.z/100)<276?'xl':''}
+addEventListener('resize',fitSize);
 let si=0,justSaved=false;
 const segs=(name,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-a="${name}" data-v="${v}" aria-pressed="${v==cur}">${l}</button>`).join('')}</div>`;
 const ranges=()=>`<div><p class="foot" style="margin-bottom:8px">${T('lastN')}</p>`+segs('range',range,[7,14,30,90].map(n=>[n,`${n}`]))+'</div>';
@@ -435,7 +469,7 @@ check(){const e=draft.id,f=(k,l,s,ph)=>`<div class="num"><label for="f${k}">${T(
  return`<div class="top"><h1 tabindex="-1">${T(e?'edit':'enter')}</h1>${e?'':`<p class="sub">${T('enterSub')}</p>`}</div>
  <section class="card">${f('s','sys','sysS','--')}${f('d','dia','diaS','--')}${f('p','pul','pulS','--')}</section>
  <section class="card"><div class="num"><label for="ft">${T('when')}</label><input id="ft" data-k="t" type="datetime-local" value="${local(draft.t)}" style="margin-top:8px"></div></section>
- <section class="card"><p class="fld" style="margin-top:0">${T('noteT')} <span class="note" style="font-weight:400">(${T('pulS')})</span></p><div class="tags">${TAGS.map(t=>`<button data-a="tag" data-v="${t}" aria-pressed="${!!draft.g?.includes(t)}">${T('t'+t)}${ic('ok')}</button>`).join('')}</div></section>
+ <section class="card"><p class="fld" style="margin-top:0">${T('noteT')} <span class="note" style="font-weight:400">(${T('pulS')})</span></p><div class="tags">${TAGS.map(t=>`<button data-a="tag" data-v="${t}" aria-pressed="${!!draft.g?.includes(t)}">${T('t'+t)}${ic('ok')}</button>`).join('')}</div><label class="wlab" for="fw">${T('wL')}</label><textarea id="fw" data-k="w" maxlength="${NOTE}" rows="3">${esc(draft.w||'')}</textarea><p class="sub">${T('wS')}</p></section>
  <p class="err" id="err" role="alert"></p><div class="btns"><button class="b main" data-a="save">${T('save')}</button><button class="b" data-a="cancel">${T('cancel')}</button></div>${e?`<button class="link warn" data-a="del">${T('del')}</button>`:''}`},
 danger(){return`<section class="stop"><div><div class="big">${big(lastSaved.s,lastSaved.d)}</div><h1 tabindex="-1" style="margin-top:10px">${T('dT')}</h1></div><ol><li><b>${T('d1')}</b></li><li>${T('d2')}</li><li>${T('d3')}</li></ol><p>${T('dN')}</p><div class="btns"><button class="b main" data-a="type">${T('dB')}</button><button class="b" data-a="go" data-v="home">${T('dH')}</button></div></section>`},
 low(){return`<section class="stop low"><div><div class="big">${big(lastSaved.s,lastSaved.d)}</div><h1 tabindex="-1">${T('lT')}</h1></div><ol><li><b>${T('l1')}</b></li><li>${T('l2')}</li><li>${T('l3')}</li></ol><p>${T('dN')}</p><div class="btns"><button class="b main" data-a="type">${T('dB')}</button><button class="b" data-a="go" data-v="home">${T('dH')}</button></div></section>`},
@@ -454,7 +488,7 @@ trends(){const z=sum(range);let tr='';const e=addDays(dayStart(Date.now()),1),m=
  ${history()}`},
 doctor(){const z=sum(range),x=z.a.length?text(z,1300):null;let c='';if(x)try{c=qr(x.s)}catch(e){}
  return`<div class="top"><h1 tabindex="-1">${T('docT')}</h1><p class="sub">${T('docS')}</p></div>${ranges()}<section class="card">${c?`<div class="qr">${c}</div>`:`<p>${T('noData')}</p>`}${x?.cut?`<p class="sub">${T('qrCut')}</p>`:''}</section>
- ${x?`<div class="btns"><button class="b main" data-a="pdf">${T('pdf')}</button><button class="b" data-a="copy">${T('copy')}</button></div><details class="card"><summary>${T('see')}</summary><pre lang="en">${x.s}</pre></details>`:''}`},
+ ${x?`<div class="btns"><button class="b main" data-a="pdf">${T('pdf')}</button><button class="b" data-a="copy">${T('copy')}</button></div><details class="card"><summary>${T('see')}</summary><pre lang="en">${esc(text(z).s)}</pre></details>`:''}`},
 settings(){return`<div class="top"><h1 tabindex="-1">${T('settings')}</h1></div>
  <section class="card"><h2>${T('rem')}</h2>${sched(D.rem,'')}${D.rem.times.length?`<p class="sub">${T('alarm')}</p>`:''}</section>
  <section class="card"><h2>${T('goalT')}</h2>${goals(D,'')}<p class="sub">${T('goalS')}</p></section>
@@ -471,14 +505,15 @@ const ro=new ResizeObserver(()=>drawChart());
 let lastW=0;
 function drawChart(f){const c=$('chart');if(!c)return;const w=Math.round(c.clientWidth);if(!w||(!f&&w===lastW))return;lastW=w;c.innerHTML=chart(sum(range),w)}
 function render(){
- const H=document.documentElement;H.lang=D.lang;H.style.setProperty('--z',[1,1.15,1.3][(D.z||1)-1]);H.className=D.z===3?'xl':'';$('main').className='';$('main').innerHTML=V[view]();poster();
+ const H=document.documentElement;H.lang=D.lang;fitSize();$('main').className='';$('main').innerHTML=V[view]();poster();
  const busy=['check','danger','low','setup','intro'].includes(view);$('nav').hidden=busy;$('nav').style.display=busy?'none':'';
  $('nav').innerHTML=['home','trends','doctor','settings'].map(k=>`<button data-a="go" data-v="${k}" ${k===({guide:'home',clinic:'settings'}[view]||view)?'aria-current="page"':''}>${ic(k)}${T(k)}</button>`).join('');
  ro.disconnect();if($('chart')){ro.observe($('chart'));drawChart(1)}
- if(view==='intro'){const e=$('slides');e.scrollLeft=si*e.clientWidth;slideAt()}}
+ if(view==='intro'){const e=$('slides');e.scrollLeft=slideX(si);slideAt()}}
 /* Only the slide on screen can be reached by a screen reader or the keyboard */
+const slideX=i=>$('slides').scrollWidth/INTRO.length*i;
 function slideAt(){[...$('slides').children].forEach((e,i)=>e.inert=i!==si);document.querySelectorAll('.dots i').forEach((e,i)=>e.className=i===si?'cur':'');const end=si===INTRO.length-1;$('next').textContent=T(end?'iG':'iN');$('skip').style.visibility=end?'hidden':''}
-document.addEventListener('scroll',e=>{const x=e.target;if(x.id!=='slides'||!x.clientWidth)return;const i=Math.max(0,Math.min(INTRO.length-1,Math.round(x.scrollLeft/x.clientWidth)));if(i!==si){si=i;slideAt()}},true);
+document.addEventListener('scroll',e=>{const x=e.target;if(x.id!=='slides'||!x.clientWidth)return;const i=Math.max(0,Math.min(INTRO.length-1,Math.round(x.scrollLeft/(x.scrollWidth/INTRO.length))));if(i!==si){si=i;slideAt()}},true);
 /* Numbers count up briefly. A timer always sets the true value, even if the phone pauses the animation. */
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function countUp(){if(calm())return;document.querySelectorAll('.hero .big').forEach(b=>{
@@ -490,8 +525,9 @@ function go(v){view=v;clearInterval(timer);$('toast').hidden=true;if(v!=='check'
 let tt=0;function toast(m,undo,ms){const e=$('toast');e.textContent=m;if(undo){const b=document.createElement('button');b.textContent=T('undo');b.onclick=()=>{undo();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,ms||(undo?8000:3500))}
 
 const A={
-go:v=>go(v),next(){if(si>=INTRO.length-1)return A.introEnd();const e=$('slides');e.scrollTo({left:(si+1)*e.clientWidth,behavior:calm()?'auto':'smooth'})},introEnd(){D.in=1;store();go('home')},
-size(v){D.z=+v;const y=scrollY;store();render();scrollTo(0,y)},type(){draft={t:Date.now(),s:'',d:'',p:''};go('check');$('fs').focus({preventScroll:true})},cancel(){go(draft?.id?'trends':'home')},
+go:v=>go(v),next(){if(si>=INTRO.length-1)return A.introEnd();const e=$('slides');e.scrollTo({left:slideX(si+1),behavior:calm()?'auto':'smooth'})},introEnd(){D.in=1;store();go('home')},
+size(v){sizeSet(Math.max(ZMIN,Math.min(ZMAX,D.z+ +v)))},
+type(){draft={t:Date.now(),s:'',d:'',p:''};go('check');$('fs').focus({preventScroll:true})},cancel(){go(draft?.id?'trends':'home')},
 more(){shown+=120;render()},
 erase(){erasing=true;render();$('mine').scrollIntoView({block:'center'})},eraseNo(){erasing=false;render()},
 eraseYes(){D.r=[];lastSaved=null;erasing=false;store();go('home');toast(T('erased'))},
@@ -504,10 +540,10 @@ setNo(){D.su=pend.code;pend=null;store();first()},
 backup,tag(v){draft.g=draft.g?.includes(v)?draft.g.filter(t=>t!==v):[...(draft.g||[]),v];const b=document.querySelector(`[data-a=tag][data-v=${v}]`);b.setAttribute('aria-pressed',draft.g.includes(v))},
 edit(v){const r=D.r.find(r=>r.id===v);if(!r)return;draft={...r,p:r.p||''};go('check')},
 step(v){const k=v[0],n=$('f'+k),base={s:120,d:80,p:70}[k];n.value=draft[k]=n.value===''?base:+n.value+(v[1]==='+'?1:-1)},
-save(){const s=+draft.s,d=+draft.d,p=draft.p===''?0:+draft.p,g=TAGS.filter(t=>draft.g?.includes(t));
+save(){const s=+draft.s,d=+draft.d,p=draft.p===''?0:+draft.p,g=TAGS.filter(t=>draft.g?.includes(t)),w=clean(draft.w);
  const e=!okBP(s,d)?'bad':p&&!okPul(p)?'badP':!draft.t||draft.t>Date.now()+6e4?'badT':'';
  if(e){$('err').textContent=T(e);return}
- const old=D.r.find(r=>r.id===draft.id),r={id:draft.id||'r'+Date.now(),t:draft.t,s,d,p,...(g.length?{g}:{})};
+ const old=D.r.find(r=>r.id===draft.id),r={id:draft.id||'r'+Date.now(),t:draft.t,s,d,p,...(g.length?{g}:{}),...(w?{w}:{})};
  const before=D.r.some(q=>q.id!==r.id&&r.t-q.t>=0&&r.t-q.t<15*6e4);
  if(old)D.r=D.r.map(q=>q===old?r:q);else D.r.push(r);const kept=store();lastSaved=r;justSaved=!old&&dayStart(r.t)===dayStart(Date.now());
  if(isDanger(r))go('danger');else if(LOW_ON&&isLow(r))go('low');else if(old){go('trends');toast(T('saved'))}else if(before){go('home');toast(`${T('saved')}: ${s}/${d}`)}else go('saved');
@@ -516,11 +552,11 @@ del(){const r=D.r.find(q=>q.id===draft.id);D.r=D.r.filter(q=>q!==r);store();go('
 range(v){range=+v;render();$('main').className='draw'},lang(v){D.lang=v;store();render()},pdf:savePDF,
 async copy(){try{await navigator.clipboard.writeText(text(sum(range)).s);toast(T('copied'))}catch(e){const s=getSelection(),q=document.createRange();q.selectNodeContents(document.querySelector('pre'));s.removeAllRanges();s.addRange(q)}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
-document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k||!draft)return;draft[k]=k==='t'?+new Date(e.target.value)||0:e.target.value;
+document.addEventListener('input',e=>{if(e.target.id==='zoom')return sizeSee(+e.target.value);const k=e.target.dataset.k;if(!k||!draft)return;draft[k]=k==='t'?+new Date(e.target.value)||0:e.target.value;
  // Move on once a number is complete, but only into an empty box
  const v=e.target.value,nx={s:'d',d:'p'}[k];if(nx&&e.inputType==='insertText'&&draft[nx]===''&&(v.length===3||k==='d'&&v.length===2&&v>='30'))$('f'+nx).focus()});
 document.addEventListener('change',e=>{const el=e.target;
- const O=el.dataset.p?C:D;if(el.id==='rest'){const f=el.files[0];el.value='';if(f)restore(f);return}
+ if(el.id==='zoom')return sizeSet(+el.value);const O=el.dataset.p?C:D;if(el.id==='rest'){const f=el.files[0];el.value='';if(f)restore(f);return}
  if('time'in el.dataset){if(el.value)O.rem.times[el.dataset.time]=el.value;else el.value=O.rem.times[el.dataset.time];store();poster();return}
  const k=el.dataset.set;if(!k)return;const v=el.value;
  if(k==='gs'&&+v>=90&&+v<=200||k==='gd'&&+v>=50&&+v<=120)O[k]=Math.round(+v);else el.value=O[k];store();poster()});
