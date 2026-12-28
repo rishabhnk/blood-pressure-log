@@ -3,7 +3,7 @@
 A home blood pressure diary in English and Spanish that runs in a phone's browser. **This is a test version, not a medical device, and it is not monitored by anyone.**
 
 - Readings stay in the browser on the phone. There are no accounts and no server that receives them.
-- A photo of the monitor is shown beside the number boxes so it can be copied. This version does not read the numbers automatically.
+- Readings are typed in from the monitor.
 - "My doctor" makes a summary as a QR code, PDF or text.
 - The warning at 180/120 or above needs approval by a clinician before patient use.
 
