@@ -3,124 +3,129 @@
 <head>
 <meta charset="utf-8">
 <title>Blood pressure log</title>
-<meta name="claude:search" content="A phone-sized blood pressure diary in English and Spanish. Type in the numbers from a home monitor and save. Shows trends, reminder times, and a doctor summary with a QR code and PDF. Large type on rounded white cards with deep teal. Also called a BP tracker or home blood pressure log.">
+<meta name="claude:search" content="A phone-sized blood pressure diary in English and Spanish. Type in the numbers from a home monitor and save. Shows trends, sets calendar reminders, and a doctor summary with a QR code and PDF. Large type, white cards on light gray, blue buttons and a black panel for the latest reading. Also called a BP tracker or home blood pressure log.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f1f4f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1214" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="BP log">
 <style>
 @font-face{font-family:"Public Sans";src:url(public-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#f1f4f3,#0a1214);--card:light-dark(#fff,#142124);--ink:light-dark(#10201f,#edf5f4);--soft:light-dark(#51615f,#a9bbb9);--line:light-dark(#e0e7e5,#263639);--fill:light-dark(#eaf0ee,#1d2c2f);--hero:light-dark(#0b5a61,#0e4a50);--hero2:light-dark(#0f7479,#12626a);--pri:light-dark(#0b5a61,#79d5d5);--priink:light-dark(#fff,#06282b);--hot:light-dark(#b33a1c,#ff9f82);--hotbg:light-dark(#fdebe4,#3a2019);--ok:light-dark(#0b5a61,#8fdcda);--okbg:light-dark(#dff1ef,#173a3c);--sys:light-dark(#0f7479,#79d5d5);--dia:light-dark(#8a4a9e,#d6a6ea);--shadow:0 1px 2px #0b2a2c0d,0 8px 24px #0b2a2c12}
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--soft:light-dark(#66666b,#a1a1a6);--line:light-dark(#e3e3e8,#38383a);--fill:light-dark(#f0f0f3,#2c2c2e);--pri:#0071e3;--link:light-dark(#0066cc,#4aa8ff);--hot:light-dark(#b23c00,#ffa066);--hotbg:light-dark(#fff0e6,#3a2213);--ok:light-dark(#1b7432,#4cd964);--okbg:light-dark(#e6f6ea,#12301a);--sys:light-dark(#0066cc,#4aa8ff);--dia:light-dark(#8944ab,#cf8ff0)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Public Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-#app{max-width:560px;margin:auto;min-height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 0}
-main{flex:1;outline:0;padding:22px 18px 28px;display:grid;gap:16px;align-content:start;grid-template-columns:minmax(0,1fr)}
-main.in>*{animation:in .28s cubic-bezier(.2,.8,.3,1)}
-@keyframes in{from{transform:translateY(12px)}}
-h1{font-size:32px;line-height:1.12;letter-spacing:-.025em;margin:0;outline:0;text-wrap:balance}
-h2{font-size:20px;line-height:1.25;letter-spacing:-.01em;margin:0 0 12px}
-p{margin:0}p+p{margin-top:8px}
-.sub{color:var(--soft);margin:6px 0 0}
-.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
-.top{padding:2px 4px}
-button{font:inherit;color:inherit;cursor:pointer}
-.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:12px 20px;border:0;border-radius:18px;background:var(--fill);color:var(--ink);font-weight:700;transition:transform .12s}
-.b:active,.row:active{transform:scale(.98)}
-.b.main{background:var(--pri);color:var(--priink);min-height:70px;font-size:21px;border-radius:22px;box-shadow:0 10px 24px #0b5a6130}
-.btns>.b:not(.main),main>.b:not(.main){background:var(--card);box-shadow:var(--shadow)}.stop .btns>.b:not(.main){background:#ffffff26;box-shadow:none}
-.b svg{width:26px;height:26px;flex:none}
-.btns{display:grid;gap:10px}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-h1:focus-visible{outline:0}
-.link{background:none;border:0;padding:8px 0;min-height:44px;color:var(--pri);font-weight:700}
-.link.warn{color:var(--hot);justify-self:center}
-.hero{background:linear-gradient(160deg,var(--hero2),var(--hero));color:#fff;border-radius:28px;padding:22px 22px 0;overflow:hidden;box-shadow:0 14px 34px #0b5a6138}
-.hero .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px}
-.big{font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hero .big{font-size:clamp(64px,21vw,88px);margin:14px 0 10px}
-.big i{font-style:normal;font-weight:400;opacity:.55;margin:0 .04em}
-.big span{font-size:inherit;color:inherit;line-height:1}.big span.six{font-size:.76em}
-.hero svg{display:block;width:calc(100% + 44px);margin:6px -22px 0}
-.chip{display:inline-flex;align-items:center;border-radius:99px;padding:4px 12px;font-size:15px;font-weight:700;background:var(--okbg);color:var(--ok);white-space:nowrap}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.42 -apple-system,BlinkMacSystemFont,"Public Sans",system-ui,sans-serif;letter-spacing:-.012em;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+#app{max-width:600px;margin:auto;min-height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+main{flex:1;outline:0;padding:36px 18px 36px;display:grid;gap:16px;align-content:start;grid-template-columns:minmax(0,1fr)}
+main.in>*{animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{transform:translateY(14px)}}
+h1{font-size:clamp(36px,11vw,48px);font-weight:700;line-height:1.06;letter-spacing:-.035em;margin:0;outline:0;text-wrap:balance}
+h2{font-size:24px;font-weight:700;line-height:1.15;letter-spacing:-.025em;margin:0 0 14px}
+p{margin:0}p+p{margin-top:10px}
+.sub{color:var(--soft);margin-top:10px;text-wrap:pretty}
+.top{text-align:center;padding:0 6px 14px}.top .sub{font-size:21px;line-height:1.3}
+.card{background:var(--card);border-radius:22px;padding:22px}
+.card .sub{font-size:16px;margin-top:14px}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 22px;border:0;border-radius:99px;background:none;color:var(--link);font-weight:600;transition:transform .15s,filter .15s}
+.b:active{transform:scale(.97)}
+.b.main{background:var(--pri);color:#fff;min-height:64px;font-size:21px}
+.b.main:hover{filter:brightness(1.08)}
+.b.gray{background:var(--fill)}.card .b{margin-top:16px}
+.b.red{background:#c4161c;color:#fff}
+.b svg{width:24px;height:24px;flex:none}
+.btns{display:grid;gap:6px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}h1:focus-visible{outline:0}
+.warn{color:light-dark(#c4161c,#ff7b72)}
+.hero{background:radial-gradient(120% 90% at 50% 115%,#0a4f9e 0,#0a1f3d 45%,#000 80%);color:#f5f5f7;border-radius:28px;padding:30px 22px 0;overflow:hidden;text-align:center;box-shadow:inset 0 0 0 1px #ffffff14}
+.hero.pad{padding-bottom:30px}
+.hero .lbl{color:#b9bcc4;font-size:17px}
+.big{font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big span{line-height:1}.big .six{font-size:.76em}
+.big i{font-style:normal;font-weight:400;opacity:.45;margin:0 .05em}
+.hero .big{font-size:clamp(64px,22vw,104px);margin:12px 0 16px}
+.hero svg{display:block;width:calc(100% + 44px);margin:14px -22px 0}
+.chip{display:inline-flex;border-radius:99px;padding:5px 14px;font-size:16px;font-weight:600;background:var(--okbg);color:var(--ok);white-space:nowrap}
 .chip.hi{background:var(--hotbg);color:var(--hot)}
-.hero .chip{background:#ffffff26;color:#fff}.hero .chip.hi{background:#ffe3d8;color:#8a2a10}
-.hdr{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.hdr span{color:var(--soft);font-size:16px}
-.week{display:grid;grid-template-columns:24px repeat(7,minmax(0,1fr));gap:8px 4px;align-items:center;justify-items:center;font-size:15px;color:var(--soft)}
-.week svg{width:20px;height:20px}
-.week b{color:var(--ink)}
-.dot{width:30px;height:30px;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--priink)}
-.dot.on{background:var(--pri)}.dot svg{width:18px;height:18px}
-ul{list-style:none;margin:0;padding:0}
-.log{margin:0 -20px -8px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:12px 20px;min-height:68px}
-li+li .row{border-top:1px solid var(--line)}
-.row b{font-size:23px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.row small{display:block;font-size:15px;color:var(--soft)}
-.row .hi{color:var(--hot);font-weight:700}
-.row svg{width:18px;height:18px;color:var(--soft)}
-nav{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;margin:0 14px 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:26px;padding:6px;box-shadow:0 10px 30px #0b2a2c26}
-nav button{background:none;border:0;border-radius:20px;padding:7px 2px;min-height:60px;font-size:14px;line-height:1.2;color:var(--soft);font-weight:700}
-nav svg{display:block;width:25px;height:25px;margin:0 auto 3px}
-nav [aria-current]{background:var(--okbg);color:var(--ok)}
-.num{padding:14px 0}.num:first-child{padding-top:0}.num:last-child{padding-bottom:0}.num+.num{border-top:1px solid var(--line)}
-.num label{font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
-.num small{font-weight:400;color:var(--soft);font-size:15px}
+.hero .chip{background:#12351c;color:#6fe487}.hero .chip.hi{background:#43260f;color:#ffb585}
+.hdr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.hdr span{color:var(--soft);font-size:17px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px 4px;justify-items:center;font-size:15px;color:var(--soft);text-align:center}
+.week div{display:grid;justify-items:center;gap:8px;width:100%}.week b{color:var(--link)}
+.week svg{width:100%;max-width:42px;height:auto;display:block}
+.week circle{fill:none;stroke-width:5;stroke:var(--fill)}.week .on{stroke:light-dark(#0071e3,#2997ff);stroke-linecap:round}
+.week path{fill:none;stroke:light-dark(#0071e3,#4aa8ff);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tips li{display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start}.tips svg{width:28px;height:28px;color:var(--link)}
+.log{list-style:none;margin:0 -22px;padding:0}
+.log:last-child{margin-bottom:-10px}
+.log li+li .row::before{content:"";position:absolute;left:22px;right:0;top:0;border-top:1px solid var(--line)}
+.mon{font-size:17px;font-weight:600;color:var(--soft);margin:22px 0 4px}h2+.mon{margin-top:0}
+.mon::first-letter{text-transform:uppercase}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:12px 22px;min-height:70px}
+.row:active{background:var(--fill)}
+.row b{font-size:25px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row small{display:block;font-size:16px;color:var(--soft)}.row .hi{color:var(--hot);font-weight:600}
+.row svg{width:16px;height:16px;color:var(--soft)}
+nav{position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);box-shadow:0 -1px 0 var(--line);padding:4px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;padding:8px 2px 6px;min-height:62px;font-size:14px;line-height:1.2;color:var(--soft);font-weight:600}
+nav svg{display:block;width:27px;height:27px;margin:0 auto 4px}
+nav [aria-current]{color:var(--link)}
+.num{padding:16px 0}.num:first-child{padding-top:0}.num:last-child{padding-bottom:0}.num+.num{border-top:1px solid var(--line)}
+.num label{font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+.num small{font-weight:400;color:var(--soft);font-size:16px}
 .num div{display:grid;grid-template-columns:56px 1fr 56px;gap:10px;align-items:center;margin-top:8px}
-.num button{border:0;border-radius:50%;width:56px;height:56px;background:var(--fill);display:grid;place-items:center;color:var(--pri)}
-.num button svg{width:24px;height:24px}
-input{font:inherit;color:var(--ink);background:var(--fill);border:2px solid transparent;border-radius:16px;width:100%;min-height:54px;padding:8px 14px}
+.num button{border:0;border-radius:50%;width:56px;height:56px;background:var(--fill);display:grid;place-items:center;color:var(--link)}
+.num button svg{width:22px;height:22px}
+input{font:inherit;color:var(--ink);background:var(--fill);border:2px solid transparent;border-radius:14px;width:100%;min-height:54px;padding:8px 14px}
 input:focus{outline:0;border-color:var(--pri);background:var(--card)}
-input[type=number]{font-weight:700;font-size:28px;text-align:center;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
-.num input[type=number]{font-size:44px;letter-spacing:-.03em;height:72px;line-height:1}
-input::-webkit-inner-spin-button{appearance:none}
-input::placeholder{color:var(--soft);opacity:.45}
-.err{color:var(--hot);font-weight:700}.err:empty{display:none}
-.stop{background:#a31515;color:#fff;border-radius:28px;padding:24px 22px;display:grid;gap:16px}
-.stop .big{font-size:68px}
+input[type=number]{font-weight:600;font-size:28px;text-align:center;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+.num input[type=number]{font-size:46px;font-weight:700;letter-spacing:-.04em;height:74px;line-height:1}
+input::-webkit-inner-spin-button{appearance:none}input::placeholder{color:var(--soft);opacity:.4}
+.err{color:var(--hot);font-weight:600}.err:empty{display:none}
+.stop{background:#a31515;color:#fff;border-radius:28px;padding:28px 22px;display:grid;gap:18px}
+.stop .big{font-size:68px}.stop h1{font-size:36px;margin-top:12px}
 .stop ol{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:n}
 .stop li{counter-increment:n;background:#ffffff1f;border-radius:18px;padding:14px 16px 14px 52px;position:relative}
 .stop li::before{content:counter(n);position:absolute;left:14px;top:14px;width:27px;height:27px;border-radius:50%;background:#fff;color:#a31515;font-weight:700;font-size:16px;display:grid;place-items:center}
 .stop li:first-child{background:#fff;color:#7d0f0f}.stop li:first-child::before{background:#a31515;color:#fff}
-.stop .b{background:#ffffff26;color:#fff}.stop .b.main{background:#fff;color:#7d0f0f;box-shadow:none}
+.stop .b{color:#fff}.stop .b.main{background:#fff;color:#7d0f0f}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pair .card{padding:16px 18px}
-.pair svg{width:22px;height:22px;color:var(--pri);display:block;margin-bottom:8px}
-.pair .big{font-size:29px;letter-spacing:-.03em;margin-top:4px}
-.pair span{font-size:16px;color:var(--soft);line-height:1.25;display:block}
-.hero.pad{padding-bottom:22px}
-.seg{display:flex;gap:4px;padding:4px;border-radius:18px;background:light-dark(#e1e8e6,#1d2c2f)}
-.seg button{flex:1;min-height:48px;border:0;border-radius:14px;background:none;color:var(--soft);font-weight:700;font-size:17px}
-.seg [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0b2a2c30}
-.qr{background:#fff;border-radius:18px;padding:6px;max-width:400px;margin:0 auto}.qr svg{display:block;width:100%;height:auto}
+.pair .card{padding:18px;display:flex;flex-direction:column}
+.pair svg{width:26px;height:26px;color:var(--link);display:block;margin-bottom:10px}
+.pair .big{font-size:30px;letter-spacing:-.04em;margin-top:auto;padding-top:6px}
+.pair .card>span{font-size:16px;color:var(--soft);line-height:1.25}
+.seg{display:flex;gap:2px;padding:3px;border-radius:14px;background:light-dark(#e6e6eb,#1c1c1e)}
+.card .seg{background:var(--fill)}
+.seg button{flex:1;min-height:48px;padding:0 2px;border:0;border-radius:11px;background:none;font-weight:600;font-size:17px}
+.seg [aria-pressed=true]{background:light-dark(#fff,#636366);box-shadow:0 2px 6px #0000001f}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.days button{border:0;aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:var(--fill);font-weight:600;font-size:17px}
+.days [aria-pressed=true]{background:var(--pri);color:#fff}
+.fld{font-weight:600;margin:20px 0 8px}h2+.fld{margin-top:0}
+.qr{background:#fff;border-radius:16px;max-width:420px;margin:0 auto}.qr svg{display:block;width:100%;height:auto}
 .chart{width:100%;display:block}
-.keys{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px;font-size:16px;font-weight:700}.keys span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;margin-right:7px}
-.done{display:grid;justify-items:center;text-align:center;gap:10px;padding:28px 20px}
-.ring{position:relative;width:190px;height:190px;margin:6px auto}
+.keys{display:flex;gap:6px 18px;flex-wrap:wrap;margin-bottom:12px;font-size:16px;font-weight:600}.keys span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:currentColor;margin-right:7px}
+.done{display:grid;justify-items:center;text-align:center;gap:12px;padding:30px 20px}
+.done>.big{font-size:60px}
+.ring{position:relative;width:200px;height:200px;margin:8px auto 0}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:12;stroke:var(--fill)}
-.ring #ring{stroke:var(--pri);stroke-linecap:round;stroke-dasharray:515;transition:stroke-dashoffset .5s linear}
+.ring circle{fill:none;stroke-width:14;stroke:var(--fill)}
+.ring #ring{stroke:light-dark(#0071e3,#2997ff);stroke-linecap:round;stroke-dasharray:515;transition:stroke-dashoffset .5s linear}
 .ring div{position:absolute;inset:0;display:grid;place-content:center;font-size:16px;color:var(--soft);line-height:1.2}
-.ring b{font-size:56px;letter-spacing:-.04em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
-.done>.big{font-size:52px}
-.test{color:var(--soft);font-size:16px;padding:0 4px}
-#toast{position:fixed;z-index:4;left:18px;right:18px;bottom:calc(102px + env(safe-area-inset-bottom));max-width:524px;margin:auto;background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 20px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 10px 30px #0004;animation:in .25s}
-#toast[hidden]{display:none}#toast button{background:none;border:0;font-weight:700;text-decoration:underline;min-height:44px}
-#push{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;max-width:520px;margin:auto;display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:14px 16px;text-align:left;z-index:5;box-shadow:0 16px 44px #0b2a2c45;animation:in .3s}
-#push[hidden]{display:none}#push img{width:44px;height:44px;border-radius:11px;grid-row:span 2}#push span{font-size:16px;color:var(--soft)}
-details summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--pri)}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:var(--fill);padding:14px;border-radius:16px;margin:6px 0 0}
+.ring b{font-size:60px;letter-spacing:-.05em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.foot{color:var(--soft);font-size:15px;text-align:center;padding:4px 14px}
+#toast{position:fixed;z-index:4;left:18px;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:564px;margin:auto;background:light-dark(#1d1d1f,#f5f5f7);color:light-dark(#fff,#1d1d1f);border-radius:18px;padding:12px 20px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;animation:in .25s}
+#toast[hidden]{display:none}#toast button{background:none;border:0;font-weight:600;text-decoration:underline;min-height:44px}
+details summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--link)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;letter-spacing:0;background:var(--fill);padding:14px;border-radius:14px;margin:6px 0 0}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.two label{font-size:16px;color:var(--soft)}.two input{margin-top:6px}
-.two input[type=time]{padding:8px;text-align:center;font-weight:700}
-.card .sub{font-size:16px;margin:12px 0 0}.card .b{margin-top:14px}
-@media(max-width:350px){nav{margin-inline:6px}nav button{font-size:13px;letter-spacing:-.02em}.pair .card{padding-inline:14px}.pair .big{font-size:24px}}
+.two input[type=time]{padding:8px;text-align:center;font-weight:600}
+@media(max-width:350px){main{padding-inline:12px}nav button{font-size:13px;letter-spacing:-.03em}.pair .card{padding:16px 12px}.pair .big{font-size:25px}.stop .big{font-size:58px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<button id="push" hidden></button>
 <div id="app"><main id="main" tabindex="-1"><section><h1>Blood pressure log</h1></section></main><nav id="nav"></nav></div>
 <div id="toast" role="status" hidden></div>
 <script src="qrcode.min.js"></script>
@@ -129,8 +134,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:var(--
 {
 /* ---------- Words. The two "danger" blocks need clinic approval before real use. ---------- */
 const W={
-en:{add:'Add a reading',enterSub:'Copy them from your monitor.',within:'Within goal',week:'Last 7 days',slots:n=>`${n} of 14 done`,home:'Home',trends:'Trends',doctor:'My doctor',settings:'Settings',
- dueAM:'Time for your morning reading',duePM:'Time for your evening reading',next:'Next reading',today:'today',tomorrow:'tomorrow',at:'at',
+en:{due:'Time to check your blood pressure',homeT:'Your blood pressure',slots:(n,a)=>`${n} of ${a} done`,lastN:'Number of days',older:'Show older readings',
+ welT:'Your blood pressure. All in one place.',welS:'Add your first reading to get started.',first:'Add my first reading',wel1:'Write down each reading in seconds, then show your doctor a simple summary.',wel2:'Your readings are saved on this phone. No account and no name needed.',wel3:'No one is watching your readings. In an emergency, call 911.',setRem:'Set up reminders',
+ often:'How many times a day?',off:'Off',what:'What times?',remN:'Time',which:'Which days?',cal:'Add to my calendar',calS:'This saves a calendar file. Open it and choose Add. Your phone will then alert you at these times. If you change the times later, delete the old alerts from your calendar and add them again.',calOk:'Calendar file saved. Open it to add your reminders.',oneDay:'Choose at least one day.',
+ mine:'Your readings',privS:'Your readings are saved on this phone and are not sent to anyone unless you share them. If you delete the app or clear your browser data, they are erased.',erase:'Erase all readings',eraseQ:n=>n===1?'Erase your reading? This cannot be undone.':`Erase all ${n} readings? This cannot be undone.`,eraseY:'Yes, erase everything',eraseN:'Keep my readings',erased:'All readings erased',full:'This phone could not save your reading. Write it down on paper.',ev:'Check my blood pressure',evD:'Sit and rest for a few minutes first. Then add your reading:',add:'Add a reading',enterSub:'Copy them from your monitor.',within:'Within goal',week:'Last 7 days',home:'Home',trends:'Trends',doctor:'My doctor',settings:'Settings',
+ next:'Next reading',today:'today',tomorrow:'tomorrow',at:'at',
  done:'You are all set for now',last:'Last reading',none:'No readings yet',
  recent:'Recent readings',all:'See all readings',
  cancel:'Cancel',
@@ -144,14 +152,16 @@ en:{add:'Add a reading',enterSub:'Copy them from your monitor.',within:'Within g
  d2:'If you have none of these, sit quietly and rest for a few minutes. Then check your blood pressure again.',
  d3:'If it is still this high, call your doctor’s office today.',
  dN:'No one is watching these readings. This app does not contact your doctor or 911.',dB:'Check my blood pressure again',dH:'I understand, go home',
- avg:'Average',days:'days',am:'Morning',pm:'Afternoon and evening',goal:'goal',above:'Above goal',list:'All readings',change:'Edit',del:'Delete this reading',deleted:'Reading deleted',undo:'Undo',
+ avg:'Average',am:'Morning',pm:'Afternoon and evening',goal:'goal',above:'Above goal',list:'All readings',change:'Edit',del:'Delete this reading',deleted:'Reading deleted',undo:'Undo',
  down:n=>`Your top number is ${n} points lower than the week before.`,up:n=>`Your top number is ${n} points higher than the week before.`,same:'About the same as the week before.',
  docT:'Show this to your doctor',docS:'Your doctor can scan this code. It works without a phone number or your name.',pdf:'Save as a PDF',copy:'Copy as text',copied:'Copied',see:'What the code says',pdfNo:'The PDF could not be saved here. You can copy the text instead.',qrCut:'Only the most recent days fit in the code. The PDF has everything.',noData:'No readings in these days.',
- lang:'Language',rem:'Reminder times',remS:'This test version cannot send real reminders to your phone. The finished app will.',prev:'Show me what a reminder looks like',pushB:'Tap here to enter your numbers.',
- goalT:'Blood pressure goal',goalS:'Ask your doctor what your goal should be.',priv:'Your privacy',privS:'Your readings stay on this phone. They are not sent to anyone unless you share them. If you delete the app or clear your browser data, your readings are erased.',
- test:'Test version. The readings marked “sample” are made up.',clear:'Remove sample readings',cleared:'Sample readings removed',sample:'sample'},
-es:{add:'Agregar medición',enterSub:'Cópielos de su monitor.',within:'Dentro de la meta',week:'Últimos 7 días',slots:n=>`${n} de 14 hechas`,home:'Inicio',trends:'Tendencia',doctor:'Mi doctor',settings:'Ajustes',
- dueAM:'Es hora de su medición de la mañana',duePM:'Es hora de su medición de la noche',next:'Próxima medición',today:'hoy',tomorrow:'mañana',at:'a las',
+ lang:'Language',rem:'Reminder times',
+ goalT:'Blood pressure goal',goalS:'Ask your doctor what your goal should be.'},
+es:{due:'Es hora de medir su presión',homeT:'Su presión arterial',slots:(n,a)=>`${n} de ${a} hechas`,lastN:'Número de días',older:'Ver mediciones anteriores',
+ welT:'Su presión arterial. Todo en un solo lugar.',welS:'Agregue su primera medición para comenzar.',first:'Agregar mi primera medición',wel1:'Anote cada medición en segundos y muestre a su doctor un resumen sencillo.',wel2:'Sus mediciones se guardan en este teléfono. No necesita cuenta ni dar su nombre.',wel3:'Nadie está vigilando sus mediciones. En una emergencia, llame al 911.',setRem:'Configurar recordatorios',
+ often:'¿Cuántas veces al día?',off:'No',what:'¿A qué horas?',remN:'Hora',which:'¿Qué días?',cal:'Agregar a mi calendario',calS:'Esto guarda un archivo de calendario. Ábralo y elija Agregar. Su teléfono le avisará a estas horas. Si cambia las horas después, borre los avisos anteriores de su calendario y agréguelos otra vez.',calOk:'Archivo de calendario guardado. Ábralo para agregar sus recordatorios.',oneDay:'Elija al menos un día.',
+ mine:'Sus mediciones',privS:'Sus mediciones se guardan en este teléfono y no se envían a nadie a menos que usted las comparta. Si borra la aplicación o los datos del navegador, se borran.',erase:'Borrar todas las mediciones',eraseQ:n=>n===1?'¿Borrar su medición? Esto no se puede deshacer.':`¿Borrar las ${n} mediciones? Esto no se puede deshacer.`,eraseY:'Sí, borrar todo',eraseN:'Conservar mis mediciones',erased:'Se borraron todas las mediciones',full:'Este teléfono no pudo guardar su medición. Anótela en papel.',ev:'Medir mi presión arterial',evD:'Primero siéntese y descanse unos minutos. Después agregue su medición:',add:'Agregar medición',enterSub:'Cópielos de su monitor.',within:'Dentro de la meta',week:'Últimos 7 días',home:'Inicio',trends:'Tendencia',doctor:'Mi doctor',settings:'Ajustes',
+ next:'Próxima medición',today:'hoy',tomorrow:'mañana',at:'a las',
  done:'Todo listo por ahora',last:'Última medición',none:'Todavía no hay mediciones',
  recent:'Mediciones recientes',all:'Ver todas las mediciones',
  cancel:'Cancelar',
@@ -165,12 +175,11 @@ es:{add:'Agregar medición',enterSub:'Cópielos de su monitor.',within:'Dentro d
  d2:'Si no tiene nada de esto, siéntese tranquilo y descanse unos minutos. Después mida su presión otra vez.',
  d3:'Si sigue así de alta, llame hoy al consultorio de su doctor.',
  dN:'Nadie está vigilando estas mediciones. Esta aplicación no avisa a su doctor ni al 911.',dB:'Medir mi presión otra vez',dH:'Entiendo, ir al inicio',
- avg:'Promedio',days:'días',am:'Mañana',pm:'Tarde y noche',goal:'meta',above:'Sobre la meta',list:'Todas las mediciones',change:'Editar',del:'Borrar esta medición',deleted:'Medición borrada',undo:'Deshacer',
+ avg:'Promedio',am:'Mañana',pm:'Tarde y noche',goal:'meta',above:'Sobre la meta',list:'Todas las mediciones',change:'Editar',del:'Borrar esta medición',deleted:'Medición borrada',undo:'Deshacer',
  down:n=>`Su número de arriba bajó ${n} puntos comparado con la semana anterior.`,up:n=>`Su número de arriba subió ${n} puntos comparado con la semana anterior.`,same:'Casi igual que la semana anterior.',
  docT:'Muestre esto a su doctor',docS:'Su doctor puede escanear este código. Funciona sin número de teléfono y sin su nombre.',pdf:'Guardar como PDF',copy:'Copiar como texto',copied:'Copiado',see:'Lo que dice el código (en inglés)',pdfNo:'No se pudo guardar el PDF aquí. Puede copiar el texto.',qrCut:'En el código solo caben los días más recientes. El PDF tiene todo.',noData:'No hay mediciones en estos días.',
- lang:'Idioma',rem:'Horas de recordatorio',remS:'Esta versión de prueba no puede enviar recordatorios reales a su teléfono. La aplicación final sí lo hará.',prev:'Mostrar cómo se ve un recordatorio',pushB:'Toque aquí para escribir sus números.',
- goalT:'Meta de presión arterial',goalS:'Pregunte a su doctor cuál debe ser su meta.',priv:'Su privacidad',privS:'Sus mediciones se quedan en este teléfono. No se envían a nadie a menos que usted las comparta. Si borra la aplicación o los datos del navegador, sus mediciones se borran.',
- test:'Versión de prueba. Las mediciones marcadas “ejemplo” son inventadas.',clear:'Quitar mediciones de ejemplo',cleared:'Ejemplos quitados',sample:'ejemplo'}};
+ lang:'Idioma',rem:'Horas de recordatorio',
+ goalT:'Meta de presión arterial',goalS:'Pregunte a su doctor cuál debe ser su meta.'}};
 const HIGH_S=180,HIGH_D=120,DAY=864e5,KEY='bplog1',$=i=>document.getElementById(i);
 const pad=n=>String(n).padStart(2,'0');
 const dayStart=t=>new Date(t).setHours(0,0,0,0);
@@ -178,15 +187,13 @@ const addDays=(t,n)=>{const d=new Date(t);d.setDate(d.getDate()+n);return +d};
 const isAM=r=>new Date(r.t).getHours()<12;
 const isDanger=r=>r.s>=HIGH_S||r.d>=HIGH_D;
 /* ---------- Data, kept in this browser only ---------- */
-function seed(){
- const am=[[152,94],[149,92],[151,93],[146,90],[148,91],[145,90],[147,89],[143,88],[144,90],[141,87],[142,88],[139,86],[140,87],[138,85]];
- const pm=[[143,88],[141,87],0,[139,85],[140,86],[137,84],[138,85],[136,83],0,[134,82],[135,83],[131,80],[129,78],[128,78]],out=[];
- for(let i=0;i<14;i++)[am[i],pm[i]].forEach((v,k)=>{if(!v)return;const d=new Date(addDays(dayStart(Date.now()),i-14));d.setHours(k?19:7,(i*17+k*11)%50+5);
-  out.push({id:`x${i}${k}`,t:+d,s:v[0],d:v[1],p:68+(i*5+k*3)%11,x:1})});
- return out}
-let D={r:seed(),lang:(navigator.language||'').startsWith('es')?'es':'en',am:'07:30',pm:'19:30',gs:130,gd:80};
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.r))D={...D,...o}}catch(e){}
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+let D={r:[],lang:(navigator.language||'').startsWith('es')?'es':'en',rem:{times:['07:30','19:30'],days:[0,1,2,3,4,5,6]},gs:130,gd:80};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.r)){
+ // Version 1 kept two times as am and pm, and shipped made-up readings marked x
+ if(!o.rem&&o.am&&o.pm)o.rem={times:[o.am,o.pm],days:[0,1,2,3,4,5,6]};
+ delete o.am;delete o.pm;delete o.sample;D={...D,...o,r:o.r.filter(r=>!r.x)}}}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch(e){return false}};
+store();
 const T=k=>W[D.lang][k];
 const sorted=()=>[...D.r].sort((a,b)=>b.t-a.t);
 const over=r=>r.s>=D.gs||r.d>=D.gd;
@@ -207,12 +214,12 @@ function sum(n){
  const end=addDays(dayStart(Date.now()),1),from=addDays(end,-n),a=D.r.filter(r=>r.t>=from&&r.t<end).sort((x,y)=>x.t-y.t);
  const start=a.length?dayStart(a[0].t):from,am=a.filter(isAM),pm=a.filter(r=>!isAM(r)),pu=a.filter(r=>r.p);
  return{n,a,am,pm,from,start,end,avg:bp(a),days:new Set(a.map(r=>dayStart(r.t))).size,span:Math.round((dayStart(Date.now())-start)/DAY)+1,
-  over:a.filter(over).length,danger:a.filter(isDanger).length,pulse:pu.length?mean(pu,'p'):'--',x:a.some(r=>r.x),
+  over:a.filter(over).length,danger:a.filter(isDanger).length,pulse:pu.length?mean(pu,'p'):'--',
   rs:a.length?`${Math.min(...a.map(r=>r.s))}-${Math.max(...a.map(r=>r.s))}`:'--',rd:a.length?`${Math.min(...a.map(r=>r.d))}-${Math.max(...a.map(r=>r.d))}`:'--'}}
 const md=t=>{const d=new Date(t);return`${pad(d.getMonth()+1)}/${pad(d.getDate())}`};
 const pct=z=>z.a.length?Math.round(100*z.over/z.a.length):0;
 function text(z,cap=1e9){
- const head=[(z.x?'SAMPLE DATA - ':'')+`HOME BLOOD PRESSURE ${md(z.start)}-${md(Date.now())}/${new Date().getFullYear()}`,
+ const head=[`HOME BLOOD PRESSURE ${md(z.start)}-${md(Date.now())}/${new Date().getFullYear()}`,
   `Average ${z.avg} (${z.a.length} readings, ${z.days} of ${z.span} days)`,`AM average ${bp(z.am)} (n=${z.am.length}); PM average ${bp(z.pm)} (n=${z.pm.length})`,
   `Range: SBP ${z.rs}, DBP ${z.rd}. Average pulse ${z.pulse}`,`At or above ${D.gs}/${D.gd}: ${z.over} of ${z.a.length} (${pct(z)}%)`,`At or above ${HIGH_S}/${HIGH_D}: ${z.danger}`];
  const by=new Map;z.a.forEach(r=>{const k=dayStart(r.t);by.has(k)||by.set(k,[[],[]]);by.get(k)[isAM(r)?0:1].push(`${r.s}/${r.d}`)});
@@ -239,7 +246,7 @@ async function savePDF(){
  const z=sum(range),o=new J({unit:'pt',format:'letter'}),M=48,WD=612;let y=56;
  const t=(s,x,yy,sz=10,b=0,al)=>{o.setFont('helvetica',b?'bold':'normal');o.setFontSize(sz);o.text(String(s),x,yy,al?{align:al}:undefined)};
  o.setTextColor(16,34,58);t('Home blood pressure summary',M,y,20,1);
- t(`${md(z.start)} to ${md(Date.now())}/${new Date().getFullYear()}`+(z.x?'   |   INCLUDES SAMPLE DATA':''),M,y+=18,11);
+ t(`${md(z.start)} to ${md(Date.now())}/${new Date().getFullYear()}`,M,y+=18,11);
  t('Patient name is not collected by this app. Verify identity before filing.',M,y+=15,9);
  y+=44;t(z.avg,M,y,38,1);t(`Average of ${z.a.length} readings`,M,y+16,10);
  [['AM average',bp(z.am)],['PM average',bp(z.pm)],[`At or above ${D.gs}/${D.gd}`,`${pct(z)}%`],['Average pulse',z.pulse]].forEach(([k,v],i)=>{t(v,220+i*92,y-6,17,1);t(k,220+i*92,y+16,9)});
@@ -258,34 +265,62 @@ async function savePDF(){
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}}
   o.save(name)}catch(e){toast(T('pdfNo'))}}
 
+/* ---------- Calendar reminders: one repeating event with an alert per time ---------- */
+function ics(){
+ const u=new Date().toISOString().replace(/[-:]|\.\d+/g,''),dn=['SU','MO','TU','WE','TH','FR','SA'],ds=D.rem.days,rule=ds.length===7?'FREQ=DAILY':'FREQ=WEEKLY;BYDAY='+ds.map(d=>dn[d]).join(',');
+ const fold=l=>l.replace(/(.{60})(?=.)/gu,'$1\r\n '),esc=t=>t.replace(/[\\;,]/g,'\\$&');
+ const ev=[...new Set(slots())].map(h=>{let k=0;while(!isOn(addDays(dayStart(Date.now()),k))||atTime(h,k)<=Date.now())k++;
+  return['BEGIN:VEVENT',`UID:bp-${h.replace(':','')}-${u}@bp-log`,`DTSTAMP:${u}`,`DTSTART:${local(atTime(h,k)).replace(/[-:]/g,'')}00`,'DURATION:PT10M','RRULE:'+rule,'SUMMARY:'+esc(T('ev')),'DESCRIPTION:'+esc(T('evD')+' '+location.origin+location.pathname),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:'+esc(T('ev')),'END:VALARM','END:VEVENT']});
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Blood pressure log//EN','CALSCALE:GREGORIAN',...ev.flat(),'END:VCALENDAR',''].map(fold).join('\r\n')}
+
 /* ---------- Screens ---------- */
-const I={home:'<path d="M4 12 13 4l9 8v10h-6v-6h-6v6H4z"/>',trends:'<path d="M3 21h20M4 16l6-6 4 4 8-9"/>',doctor:'<path d="M3 3h7v7H3zM16 3h7v7h-7zM3 16h7v7H3zM15 15h3v3h-3zM20 20h3v3h-3z"/>',settings:'<path d="M3 7h11M20 7h3M3 19h2M11 19h12"/><circle cx="17" cy="7" r="3"/><circle cx="8" cy="19" r="3"/>',plus:'<path d="M13 4v18M4 13h18"/>',minus:'<path d="M4 13h18"/>',chev:'<path d="m9 4 9 9-9 9"/>',ok:'<path d="m5 14 5 5L21 7"/>',sun:'<circle cx="13" cy="13" r="5"/><path d="M13 2v2M13 22v2M2 13h2M22 13h2M5 5l1.500 1.500M19.500 19.500 21 21M21 5l-1.500 1.500M6.500 19.500 5 21"/>',moon:'<path d="M22 15A10 10 0 1 1 11 4a8 8 0 0 0 11 11z"/>'};
-const ic=k=>`<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${I[k]}</svg>`;
+const I={home:'<path d="M4 12 13 4l9 8v10h-6v-6h-6v6H4z"/>',trends:'<path d="M3 21h20M4 16l6-6 4 4 8-9"/>',doctor:'<path d="M3 3h7v7H3zM16 3h7v7h-7zM3 16h7v7H3zM15 15h3v3h-3zM20 20h3v3h-3z"/>',settings:'<path d="M3 7h11M20 7h3M3 19h2M11 19h12"/><circle cx="17" cy="7" r="3"/><circle cx="8" cy="19" r="3"/>',plus:'<path d="M13 4v18M4 13h18"/>',minus:'<path d="M4 13h18"/>',chev:'<path d="m9 4 9 9-9 9"/>',heart:'<path d="M13 22C5 16.5 3.5 13 3.5 10A5 5 0 0 1 13 7.5 5 5 0 0 1 22.5 10c0 3-1.5 6.5-9.5 12z"/>',lock:'<rect x="5" y="11" width="16" height="11" rx="3"/><path d="M8.5 11V8a4.5 4.5 0 0 1 9 0v3"/>',info:'<circle cx="13" cy="13" r="10"/><path d="M13 12v6M13 8v.1"/>',ok:'<path d="m5 14 5 5L21 7"/>',sun:'<circle cx="13" cy="13" r="5"/><path d="M13 2v2M13 22v2M2 13h2M22 13h2M5 5l1.5 1.5M19.5 19.5 21 21M21 5l-1.5 1.5M6.5 19.5 5 21"/>',moon:'<path d="M22 15A10 10 0 1 1 11 4a8 8 0 0 0 11 11z"/>'};
+const ic=k=>`<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${I[k]}</svg>`;
 const big=(s,d)=>d===undefined?s:`<span${d>=100?' class="six"':''}>${s}<i>/</i>${d}</span>`; // six digits need a smaller size
+const avgBig=a=>big(...bp(a).split('/'));
 const chip=r=>`<span class="chip ${over(r)?'hi':''}">${T(over(r)?'above':'within')}</span>`;
-const row=r=>`<li><button class="row" data-a="edit" data-v="${r.id}" aria-label="${T('change')} ${r.s}/${r.d}, ${fD(r.t)} ${fT(r.t)}"><span>${fD(r.t)}<small>${fT(r.t)}${r.x?' · '+T('sample'):''}${over(r)?` · <span class="hi">${T('above')}</span>`:''}</small></span><b>${r.s}/${r.d}</b>${ic('chev')}</button></li>`;
+const row=r=>`<li><button class="row" data-a="edit" data-v="${r.id}" aria-label="${T('change')} ${r.s}/${r.d}, ${fD(r.t)} ${fT(r.t)}"><span>${fD(r.t)}<small>${fT(r.t)}${over(r)?` · <span class="hi">${T('above')}</span>`:''}</small></span><b>${r.s}/${r.d}</b>${ic('chev')}</button></li>`;
 const segs=(name,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-a="${name}" data-v="${v}" aria-pressed="${v==cur}">${l}</button>`).join('')}</div>`;
-const ranges=()=>segs('range',range,[7,14,30].map(n=>[n,`${n} ${T('days')}`]));
+const ranges=()=>`<div><p class="foot" style="margin-bottom:8px">${T('lastN')}</p>`+segs('range',range,[7,14,30,90].map(n=>[n,`${n}`]))+'</div>';
+/* Each reminder time owns the part of the day closest to it; a reading in that part counts for it. */
+const mins=h=>{const[a,b]=h.split(':');return a*60+ +b};
+const slots=()=>[...D.rem.times].sort();
+const slotOf=t=>{const d=new Date(t),m=d.getHours()*60+d.getMinutes(),s=slots().map(mins);let i=0;while(i<s.length-1&&m>=(s[i]+s[i+1])/2)i++;return i};
+const isOn=t=>D.rem.times.length>0&&D.rem.days.includes(new Date(t).getDay());
+const doneOn=d=>new Set(D.r.filter(r=>dayStart(r.t)===d).map(r=>slotOf(r.t)));
 function due(){
- const now=Date.now(),t0=dayStart(now),td=D.r.filter(r=>r.t>=t0),noon=atTime('12:00'),a=atTime(D.am),p=atTime(D.pm),am=td.some(isAM),pm=td.some(r=>!isAM(r));
- if(now<noon&&!am)return now>=a?{h:T('dueAM')}:{h:T('done'),n:[a,'today']};
- if(!pm)return now>=p?{h:T('duePM')}:{h:T('done'),n:[p,'today']};
- return{h:T('done'),n:[atTime(D.am,1),'tomorrow']}}
+ const now=Date.now(),t0=dayStart(now),s=slots();
+ if(isOn(t0)){const i=slotOf(now),dn=doneOn(t0);
+  if(!dn.has(i)&&now>=atTime(s[i]))return{h:T('due')};
+  for(let k=dn.has(i)?i+1:i;k<s.length;k++)if(atTime(s[k])>now)return{h:T('done'),n:[atTime(s[k]),0]}}
+ for(let k=1;k<8;k++)if(isOn(addDays(t0,k)))return{h:T('done'),n:[atTime(s[0],k),k]};
+ return{h:T('homeT')}}
 function spark(){
  const a=sorted().slice(0,14).reverse().map(r=>r.s);if(a.length<3)return'<div style="height:22px"></div>';
  const lo=Math.min(...a),hi=Math.max(...a,lo+1),P=a.map((v,i)=>[i/(a.length-1)*330,14+(hi-v)/(hi-lo)*44]),L=P.map(p=>p.map(n=>n.toFixed(1)).join(' ')).join('L');
- return`<svg viewBox="0 0 360 84" aria-hidden="true"><path d="M${L}V84H0z" fill="#fff" opacity=".12"/><path d="M${L}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/><circle cx="330" cy="${P.at(-1)[1]}" r="6" fill="#fff"/></svg>`}
+ return`<svg viewBox="0 0 360 84" aria-hidden="true"><path d="M${L}V84H0z" fill="#2997ff" opacity=".22"/><path d="M${L}" fill="none" stroke="#5db4ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="330" cy="${P.at(-1)[1]}" r="6" fill="#fff"/></svg>`}
 function week(){
- const t=dayStart(Date.now()),ds=[...Array(7)].map((_,i)=>addDays(t,i-6)),has=(d,am)=>D.r.some(r=>dayStart(r.t)===d&&isAM(r)===am),n=ds.reduce((x,d)=>x+has(d,true)+has(d,false),0);
- const line=am=>`${ic(am?'sun':'moon')}${ds.map(d=>has(d,am)?`<span class="dot on">${ic('ok')}</span>`:'<span class="dot"></span>').join('')}`;
- return`<section class="card"><div class="hdr"><h2>${T('week')}</h2><span>${T('slots')(n)}</span></div><div class="week" aria-hidden="true"><span></span>${ds.map(d=>{const l=new Date(d).toLocaleDateString(loc(),{weekday:'narrow'});return d===t?`<b>${l}</b>`:`<span>${l}</span>`}).join('')}${line(true)}${line(false)}</div></section>`}
+ const t=dayStart(Date.now()),first=dayStart(Math.min(...D.r.map(r=>r.t))),n=D.rem.times.length,ds=[...Array(7)].map((_,i)=>addDays(t,i-6));let dn=0,all=0;
+ const cells=ds.map(d=>{const on=isOn(d)&&d>=first,c=on?doneOn(d).size:D.r.some(r=>dayStart(r.t)===d)?1:0,q=on?c/n:c;if(on){dn+=c;all+=n}
+  const l=new Date(d).toLocaleDateString(loc(),{weekday:'narrow'});
+  return`<div>${d===t?`<b>${l}</b>`:`<span>${l}</span>`}<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/>${q?`<circle class="on" cx="22" cy="22" r="18" transform="rotate(-90 22 22)" stroke-dasharray="${113.1*q} 200"/>`:''}${q>=1?'<path d="m14.5 22.5 5 5 10-11"/>':''}</svg></div>`}).join('');
+ return`<section class="card"><div class="hdr"><h2>${T('week')}</h2>${all?`<span>${T('slots')(dn,all)}</span>`:''}</div><div class="week" aria-hidden="true">${cells}</div></section>`}
 const add=l=>`<button class="b main" data-a="type">${ic('plus')}${T(l)}</button>`;
+let shown=60;
+function history(){
+ const l=sorted();if(!l.length)return'';let m='',h='';
+ l.slice(0,shown).forEach(r=>{const k=new Date(r.t).toLocaleDateString(loc(),{month:'long',year:'numeric'});if(k!==m){h+=(m?'</ul>':'')+`<p class="mon">${k}</p><ul class="log">`;m=k}h+=row(r)});
+ return`<section class="card"><h2>${T('list')}</h2>${h}</ul>${l.length>shown?`<button class="b" data-a="more">${T('older')}</button>`:''}</section>`}
+let erasing=false;
 const V={
-home(){const l=sorted(),r=l[0],q=due();return`<div class="top"><h1 tabindex="-1">${q.h}</h1>${q.n?`<p class="sub">${T('next')}: ${T(q.n[1])} ${T('at')} ${fT(q.n[0])}</p>`:''}</div>
- <section class="hero"><div class="hd"><span>${r?`${T('last')}<br>${fD(r.t)}, ${fT(r.t)}`:T('none')}</span>${r?chip(r):''}</div><div class="big">${r?big(r.s,r.d):big('--','--')}</div>${r?.p?`<p>${T('pul')} ${r.p}</p>`:''}${spark()}</section>
- ${add('add')}${week()}
- ${l.length?`<section class="card"><div class="hdr"><h2>${T('recent')}</h2></div><ul class="log">${l.slice(0,3).map(row).join('')}</ul></section><button class="b" data-a="go" data-v="trends">${T('all')}</button>`:''}
- <div class="test"><p>${T('test')}</p>${D.r.some(r=>r.x)?`<button class="link" data-a="clear">${T('clear')}</button>`:''}</div>`},
+home(){const l=sorted(),r=l[0],q=due();
+ if(!r)return`<div class="top"><h1 tabindex="-1">${T('welT')}</h1><p class="sub">${T('welS')}</p></div>${add('first')}
+  <section class="card"><ul class="tips"><li>${ic('heart')}<span>${T('wel1')}</span></li><li>${ic('lock')}<span>${T('wel2')}</span></li><li>${ic('info')}<span>${T('wel3')}</span></li></ul></section><button class="b" data-a="go" data-v="settings">${T('setRem')}</button>`;
+ const k=q.n?.[1],w=q.n?(k===0?T('today'):k===1?T('tomorrow'):new Date(q.n[0]).toLocaleDateString(loc(),{weekday:'long'})):'';
+ return`<div class="top"><h1 tabindex="-1">${q.h}</h1>${q.n?`<p class="sub">${T('next')}: ${w} ${T('at')} ${fT(q.n[0])}</p>`:''}</div>
+ ${add('add')}<section class="hero"><p class="lbl">${T('last')}</p><div class="big">${big(r.s,r.d)}</div>${chip(r)}<p class="lbl" style="margin-top:14px">${fD(r.t)}, ${fT(r.t)}${r.p?` · ${T('pul')} ${r.p}`:''}</p>${spark()}</section>
+ ${week()}<section class="card"><h2>${T('recent')}</h2><ul class="log">${l.slice(0,3).map(row).join('')}</ul></section><button class="b" data-a="go" data-v="trends">${T('all')}</button>
+ <p class="foot">${T('wel3')}</p>`},
 check(){const e=draft.id,f=(k,l,s,ph)=>`<div class="num"><label for="f${k}">${T(l)} <small>${T(s)}</small></label><div><button data-a="step" data-v="${k}-" aria-label="${T(l)}: ${T('less')}">${ic('minus')}</button><input id="f${k}" data-k="${k}" type="number" inputmode="numeric" placeholder="${ph}" value="${draft[k]}"><button data-a="step" data-v="${k}+" aria-label="${T(l)}: ${T('more')}">${ic('plus')}</button></div></div>`;
  return`<div class="top"><h1 tabindex="-1">${T(e?'edit':'enter')}</h1>${e?'':`<p class="sub">${T('enterSub')}</p>`}</div>
  <section class="card">${f('s','sys','sysS','--')}${f('d','dia','diaS','--')}${f('p','pul','pulS','--')}</section>
@@ -296,17 +331,22 @@ saved(){return`<section class="card done"><h1 tabindex="-1">${T('saved')}</h1><d
  <section class="card done"><p>${T('second')}</p><div class="ring"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="82"/><circle id="ring" cx="95" cy="95" r="82"/></svg><div><b id="count"></b><span id="cl"></span></div></div></section><div class="btns">${add('secondBtn')}<button class="b" data-a="go" data-v="home">${T('finish')}</button></div>`},
 trends(){const z=sum(range);let tr='';const e=addDays(dayStart(Date.now()),1),m=addDays(e,-7),s=addDays(e,-14),a=D.r.filter(r=>r.t>=m&&r.t<e),b=D.r.filter(r=>r.t>=s&&r.t<m);
  if(a.length>2&&b.length>2){const n=mean(a,'s')-mean(b,'s');tr=n<=-3?T('down')(-n):n>=3?T('up')(n):T('same')}
- return`<div class="top"><h1 tabindex="-1">${T('trends')}</h1></div>${ranges()}${z.a.length?`<section class="hero pad"><span>${T('avg')}</span><div class="big">${big(...z.avg.split('/'))}</div>${tr?`<p>${tr}</p>`:''}</section>
- <div class="pair"><div class="card">${ic('sun')}<span>${T('am')}</span><div class="big">${big(...bp(z.am).split('/'))}</div></div><div class="card">${ic('moon')}<span>${T('pm')}</span><div class="big">${big(...bp(z.pm).split('/'))}</div></div></div>
+ return`<div class="top"><h1 tabindex="-1">${T('trends')}</h1></div>${ranges()}${z.a.length?`<section class="hero pad"><p class="lbl">${T('avg')}</p><div class="big">${big(...z.avg.split('/'))}</div>${tr?`<p>${tr}</p>`:''}</section>
+ <div class="pair"><div class="card">${ic('sun')}<span>${T('am')}</span><div class="big">${avgBig(z.am)}</div></div><div class="card">${ic('moon')}<span>${T('pm')}</span><div class="big">${avgBig(z.pm)}</div></div></div>
  <section class="card"><div class="keys"><span style="color:var(--sys)">${T('sys')}</span><span style="color:var(--dia)">${T('dia')}</span></div><div id="chart"></div></section>`:`<section class="card"><p>${T('noData')}</p></section>`}
- <section class="card"><h2>${T('list')}</h2><ul class="log">${sorted().slice(0,300).map(row).join('')||`<li style="padding:0 20px 14px">${T('none')}</li>`}</ul></section>`},
+ ${history()}`},
 doctor(){const z=sum(range),x=z.a.length?text(z,1300):null;let c='';if(x)try{c=qr(x.s)}catch(e){}
  return`<div class="top"><h1 tabindex="-1">${T('docT')}</h1><p class="sub">${T('docS')}</p></div>${ranges()}<section class="card">${c?`<div class="qr">${c}</div>`:`<p>${T('noData')}</p>`}${x?.cut?`<p class="sub">${T('qrCut')}</p>`:''}</section>
  ${x?`<div class="btns"><button class="b main" data-a="pdf">${T('pdf')}</button><button class="b" data-a="copy">${T('copy')}</button></div><details class="card"><summary>${T('see')}</summary><pre lang="en">${x.s}</pre></details>`:''}`},
-settings(){return`<div class="top"><h1 tabindex="-1">${T('settings')}</h1></div><section class="card"><h2>${T('lang')}</h2>${segs('lang',D.lang,[['en','English'],['es','Español']])}</section>
- <section class="card"><h2>${T('rem')}</h2><div class="two"><label for="am">${T('am')}<input id="am" type="time" max="11:59" value="${D.am}" data-set="am"></label><label for="pm">${T('pm')}<input id="pm" type="time" min="12:00" value="${D.pm}" data-set="pm"></label></div><p class="sub">${T('remS')}</p><button class="b" data-a="push">${T('prev')}</button></section>
+settings(){const m=D.rem,n=m.times.length,wd=[...Array(7)].map((_,i)=>{const d=new Date(2026,1,1+i);return[d.toLocaleDateString(loc(),{weekday:'narrow'}),d.toLocaleDateString(loc(),{weekday:'long'})]});
+ return`<div class="top"><h1 tabindex="-1">${T('settings')}</h1></div>
+ <section class="card"><h2>${T('rem')}</h2><p class="fld">${T('often')}</p>${segs('times',n,[0,1,2,3,4].map(k=>[k,k?k+'×':T('off')]))}
+ ${n?`<p class="fld">${T('what')}</p><div class="two">${m.times.map((t,i)=>`<label for="t${i}">${T('remN')} ${i+1}<input id="t${i}" type="time" value="${t}" data-time="${i}"></label>`).join('')}</div>
+ <p class="fld">${T('which')}</p><div class="days">${wd.map(([a,b],i)=>`<button data-a="day" data-v="${i}" aria-label="${b}" aria-pressed="${m.days.includes(i)}">${a}</button>`).join('')}</div>
+ <button class="b main" style="margin-top:22px" data-a="cal">${T('cal')}</button><p class="sub">${T('calS')}</p>`:''}</section>
  <section class="card"><h2>${T('goalT')}</h2><div class="two"><label for="gs">${T('sys')}<input id="gs" type="number" inputmode="numeric" value="${D.gs}" data-set="gs"></label><label for="gd">${T('dia')}<input id="gd" type="number" inputmode="numeric" value="${D.gd}" data-set="gd"></label></div><p class="sub">${T('goalS')}</p></section>
- <section class="card"><h2>${T('priv')}</h2><p>${T('privS')}</p></section>`}};
+ <section class="card"><h2>${T('lang')}</h2>${segs('lang',D.lang,[['en','English'],['es','Español']])}</section>
+ <section class="card" id="mine"><h2>${T('mine')}</h2><p>${T('privS')}</p>${!D.r.length?'':erasing?`<p class="warn" style="margin-top:18px;font-weight:600" role="alert">${T('eraseQ')(D.r.length)}</p><button class="b red" data-a="eraseYes">${T('eraseY')}</button><button class="b gray" data-a="eraseNo">${T('eraseN')}</button>`:`<button class="b gray warn" data-a="erase">${T('erase')}</button>`}</section>`}};
 
 const ro=new ResizeObserver(()=>drawChart());
 let lastW=0;
@@ -316,13 +356,18 @@ function render(){
  const busy=['check','danger'].includes(view);$('nav').hidden=busy;$('nav').style.display=busy?'none':'';
  $('nav').innerHTML=['home','trends','doctor','settings'].map(k=>`<button data-a="go" data-v="${k}" ${k===view?'aria-current="page"':''}>${ic(k)}${T(k)}</button>`).join('');
  ro.disconnect();if($('chart')){ro.observe($('chart'));drawChart(1)}}
-function go(v){view=v;clearInterval(timer);$('toast').hidden=true;if(v!=='check')draft=null;render();$('main').className='in';scrollTo(0,0);document.querySelector('main h1')?.focus({preventScroll:true});
+function go(v){view=v;clearInterval(timer);$('toast').hidden=true;if(v!=='check')draft=null;erasing=false;if(v!=='trends')shown=60;render();$('main').className='in';scrollTo(0,0);document.querySelector('main h1')?.focus({preventScroll:true});
  if(v==='saved'){const end=Date.now()+6e4,f=()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));const c=$('count');if(c){c.textContent=left||'0';$('cl').textContent=left?T('secs'):T('ready');$('cl').style.maxWidth='120px';$('ring').style.strokeDashoffset=515*(1-left/60)}if(!left)clearInterval(timer)};f();timer=setInterval(f,500)}}
 let tt=0;function toast(m,undo){const e=$('toast');e.textContent=m;if(undo){const b=document.createElement('button');b.textContent=T('undo');b.onclick=()=>{undo();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?8000:3500)}
 
 const A={
 go:v=>go(v),type(){draft={t:Date.now(),s:'',d:'',p:''};go('check');$('fs').focus({preventScroll:true})},cancel(){go(draft?.id?'trends':'home')},
-clear(){const o=D.r;D.r=o.filter(r=>!r.x);store();render();toast(T('cleared'),()=>{D.r=[...D.r,...o.filter(r=>r.x)];store();render()})},
+more(){shown+=120;render()},
+erase(){erasing=true;render();$('mine').scrollIntoView({block:'center'})},eraseNo(){erasing=false;render()},
+eraseYes(){D.r=[];lastSaved=null;erasing=false;store();go('home');toast(T('erased'))},
+times(v){D.rem.times=[[],['07:30'],['07:30','19:30'],['07:30','13:00','19:30'],['07:30','12:00','17:00','21:00']][v];store();render()},
+day(v){const d=D.rem.days,k=+v;if(d.includes(k)&&d.length===1)return toast(T('oneDay'));D.rem.days=d.includes(k)?d.filter(x=>x!==k):[...d,k].sort();store();render()},
+cal(){const u=URL.createObjectURL(new Blob([ics()],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='blood-pressure-reminders.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast(T('calOk'))},
 edit(v){const r=D.r.find(r=>r.id===v);if(!r)return;draft={...r,p:r.p||''};go('check')},
 step(v){const k=v[0],n=$('f'+k),base={s:120,d:80,p:70}[k];n.value=draft[k]=n.value===''?base:+n.value+(v[1]==='+'?1:-1)},
 save(){const s=+draft.s,d=+draft.d,p=draft.p===''?0:+draft.p,int=Number.isInteger;
@@ -330,20 +375,20 @@ save(){const s=+draft.s,d=+draft.d,p=draft.p===''?0:+draft.p,int=Number.isIntege
  if(e){$('err').textContent=T(e);return}
  const old=D.r.find(r=>r.id===draft.id),r={id:draft.id||'r'+Date.now(),t:draft.t,s,d,p};
  const before=D.r.some(q=>q.id!==r.id&&r.t-q.t>=0&&r.t-q.t<15*6e4);
- if(old)D.r=D.r.map(q=>q===old?r:q);else D.r.push(r);store();lastSaved=r;
- if(isDanger(r))go('danger');else if(old){go('trends');toast(T('saved'))}else if(before){go('home');toast(`${T('saved')}: ${s}/${d}`)}else go('saved')},
+ if(old)D.r=D.r.map(q=>q===old?r:q);else D.r.push(r);const kept=store();lastSaved=r;
+ if(isDanger(r))go('danger');else if(old){go('trends');toast(T('saved'))}else if(before){go('home');toast(`${T('saved')}: ${s}/${d}`)}else go('saved');
+ if(!kept)toast(T('full'))},
 del(){const r=D.r.find(q=>q.id===draft.id);D.r=D.r.filter(q=>q!==r);store();go('trends');toast(T('deleted'),()=>{D.r.push(r);store();render()})},
 range(v){range=+v;render()},lang(v){D.lang=v;store();render()},pdf:savePDF,
-async copy(){try{await navigator.clipboard.writeText(text(sum(range)).s);toast(T('copied'))}catch(e){const s=getSelection(),q=document.createRange();q.selectNodeContents(document.querySelector('pre'));s.removeAllRanges();s.addRange(q)}},
-push(){const e=$('push');e.innerHTML=`<img src="icon-192.png" alt=""><b>${T(new Date().getHours()<12?'dueAM':'duePM')}</b><span>${T('pushB')}</span>`;e.hidden=false}};
+async copy(){try{await navigator.clipboard.writeText(text(sum(range)).s);toast(T('copied'))}catch(e){const s=getSelection(),q=document.createRange();q.selectNodeContents(document.querySelector('pre'));s.removeAllRanges();s.addRange(q)}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
-$('push').onclick=()=>{$('push').hidden=true;go('home')};
 document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k||!draft)return;draft[k]=k==='t'?+new Date(e.target.value)||0:e.target.value;
  // Move on once a number is complete, but only into an empty box
  const v=e.target.value,nx={s:'d',d:'p'}[k];if(nx&&e.inputType==='insertText'&&draft[nx]===''&&(v.length===3||k==='d'&&v.length===2&&v>='30'))$('f'+nx).focus()});
 document.addEventListener('change',e=>{const el=e.target;
+ if('time'in el.dataset){if(el.value)D.rem.times[el.dataset.time]=el.value;else el.value=D.rem.times[el.dataset.time];store();return}
  const k=el.dataset.set;if(!k)return;const v=el.value;
- if(k==='am'&&v&&v<'12:00'||k==='pm'&&v>='12:00')D[k]=v;else if(k==='gs'&&+v>=90&&+v<=200||k==='gd'&&+v>=50&&+v<=120)D[k]=Math.round(+v);else el.value=D[k];store()});
+ if(k==='gs'&&+v>=90&&+v<=200||k==='gd'&&+v>=50&&+v<=120)D[k]=Math.round(+v);else el.value=D[k];store()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='home')render()});
 
 render();

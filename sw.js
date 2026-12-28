@@ -1,5 +1,5 @@
 // Lets the app open without internet. The page itself is fetched fresh first, so updates arrive.
-const CACHE = 'bp-2';
+const CACHE = 'bp-3';
 const FILES = ['./', 'qrcode.min.js', 'jspdf.umd.min.js', 'public-sans.woff2', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bp-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
